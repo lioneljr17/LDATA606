@@ -1,0 +1,82 @@
+major_code,major,major_category,career_field,total,employed,unemployment_rate,median,p25th,p75th
+2001,communication technologies,computers & mathematics,Technology,62141,49609,0.085008669,50000,34500,75000
+2100,computer and information systems,computers & mathematics,Technology,253782,218248,0.051891239,65000,45000,90000
+2101,computer programming and data processing,computers & mathematics,Technology,29317,22828,0.090264217,60000,40000,85000
+2102,computer science,computers & mathematics,Technology,783292,656372,0.049518657,78000,51000,105000
+2105,information sciences,computers & mathematics,Technology,77805,66393,0.052841063,68000,46200,95000
+2106,computer administration management and security,computers & mathematics,Technology,39362,32366,0.075045725,55000,40000,80000
+2107,computer networking and telecommunications,computers & mathematics,Technology,51771,44071,0.05869412,55000,36000,80000
+3700,mathematics,computers & mathematics,Technology,432806,280902,0.05293608,66000,42000,100000
+3701,applied mathematics,computers & mathematics,Technology,19112,15136,0.055652608,70000,47000,106000
+3702,statistics and decision science,computers & mathematics,Technology,24806,18808,0.057054046,70000,43000,102000
+4005,mathematics and computer science,computers & mathematics,Technology,7184,5874,0.024900398,92000,53000,136000
+1401,architecture,engineering,Engineering,294692,216770,0.085991129,63000,40400,93500
+2400,general engineering,engineering,Engineering,503080,359172,0.047688237,75000,50000,100000
+2401,aerospace engineering,engineering,Engineering,65734,44944,0.041971309,80000,58000,110000
+2402,biological engineering,engineering,Engineering,32748,24270,0.058974061,62000,40000,91000
+2403,architectural engineering,engineering,Engineering,19587,13713,0.06904277,78000,50000,102000
+2404,biomedical engineering,engineering,Engineering,18347,12876,0.079035834,65000,40000,96000
+2405,chemical engineering,engineering,Engineering,188046,131697,0.046261361,86000,60000,120000
+2406,civil engineering,engineering,Engineering,358593,262831,0.053386589,78000,55000,105000
+2407,computer engineering,engineering,Engineering,154160,128742,0.054743829,80000,60000,107000
+2408,electrical engineering,engineering,Engineering,671647,489965,0.050508789,88000,60000,116000
+2409,engineering mechanics physics and science,engineering,Engineering,20582,14909,0.043804515,65000,45000,100000
+2410,environmental engineering,engineering,Engineering,13016,9849,0.045732003,70000,50000,95000
+2411,geological and geophysical engineering,engineering,Engineering,6264,4120,0,85000,55000,125000
+2412,industrial and manufacturing engineering,engineering,Engineering,138366,101273,0.051493383,75000,50000,101000
+2413,materials engineering and materials science,engineering,Engineering,21430,14687,0.059731114,78000,55000,105000
+2414,mechanical engineering,engineering,Engineering,581529,422207,0.043843856,80000,59000,110000
+2415,metallurgical engineering,engineering,Engineering,12818,6939,0.044872677,96000,65000,123000
+2416,mining and mineral engineering,engineering,Engineering,10746,7416,0.047031611,92000,52000,124000
+2417,naval architecture and marine engineering,engineering,Engineering,16094,10690,0.040308825,97000,60000,125000
+2418,nuclear engineering,engineering,Engineering,9826,7320,0.067159424,95000,65000,128000
+2419,petroleum engineering,engineering,Engineering,19631,14002,0.042205349,125000,75000,210000
+2499,miscellaneous engineering,engineering,Engineering,57006,43906,0.058821008,70000,50000,100000
+2500,engineering technologies,engineering,Engineering,37382,30102,0.046711214,63000,40000,93000
+2501,engineering and industrial management,engineering,Engineering,47098,27275,0.054658256,74000,50000,107000
+2502,electrical engineering technology,engineering,Engineering,94697,73737,0.058384094,67000,46900,91000
+2503,industrial production technologies,engineering,Engineering,82142,65401,0.049846002,70000,48000,98000
+2504,mechanical engineering related technologies,engineering,Engineering,29348,24190,0.043533273,60000,40000,82000
+2599,miscellaneous engineering technologies,engineering,Engineering,64196,53097,0.060196821,63000,42000,90000
+5008,materials science,engineering,Engineering,7208,5866,0.022333333,75000,60000,100000
+4002,nutrition sciences,health,Healthcare,64534,43878,0.06321655,49500,34000,69000
+6100,general medical and health services,health,Healthcare,104516,78198,0.054700627,50000,35000,73000
+6102,communication disorders sciences and services,health,Healthcare,74977,49393,0.046467181,42000,30000,60000
+6103,health and medical administrative services,health,Healthcare,108510,85360,0.057003977,50000,35000,75000
+6104,medical assisting services,health,Healthcare,64316,51279,0.031356845,55000,37000,75000
+6105,medical technologies technicians,health,Healthcare,164990,121479,0.036209865,60000,45000,76000
+6106,health and medical preparatory programs,health,Healthcare,32514,19009,0.070009785,50000,34000,85000
+6107,nursing,health,Healthcare,1769892,1325711,0.026796818,62000,48000,80000
+6108,pharmacy pharmaceutical sciences and administration,health,Healthcare,180084,124058,0.034357681,106000,78000,125000
+6109,treatment therapy professions,health,Healthcare,252138,199174,0.026291603,61000,40000,80000
+6110,community and public health,health,Healthcare,56741,42543,0.066527702,47000,32800,70000
+6199,miscellaneous health medical professions,health,Healthcare,77647,52610,0.053572714,45000,32000,62000
+6200,general business,business,Finance,2148712,1580978,0.051377532,60000,40000,95000
+6201,accounting,business,Finance,1779219,1335825,0.053414673,65000,42500,100000
+6202,actuarial science,business,Finance,9763,7846,0.056063523,72000,53000,115000
+6203,business management and administration,business,Finance,3123510,2354398,0.058865337,58000,39500,86000
+6204,operations logistics and e-commerce,business,Finance,57200,47341,0.043268259,65000,45000,90000
+6205,business economics,business,Finance,75547,57983,0.061748572,65000,45000,100000
+6206,marketing and marketing research,business,Finance,1114624,890125,0.055032889,56000,38500,90000
+6207,finance,business,Finance,816548,670681,0.048472931,65000,45000,100000
+6209,human resources and personnel management,business,Finance,187274,142879,0.060748094,54000,38000,80000
+6210,international business,business,Finance,86064,66453,0.071353708,54000,38600,80000
+6211,hospitality management,business,Finance,200854,163393,0.051446983,49000,33000,70000
+6212,management information systems and statistics,business,Finance,156673,134478,0.043977137,72000,50000,100000
+6299,miscellaneous business & medical administration,business,Finance,102753,77471,0.052678561,53000,36000,83000
+2300,general education,education,Education,1438867,843693,0.043903517,43000,32000,59000
+2301,educational administration and supervision,education,Education,4037,3113,0,58000,44750,79000
+2303,school student counseling,education,Education,2396,1492,0.101745936,41000,33200,50000
+2304,elementary education,education,Education,1446701,819393,0.038359164,40000,31000,50000
+2305,mathematics teacher education,education,Education,68808,47203,0.032983017,43000,34000,60000
+2306,physical and health education teaching,education,Education,281661,193542,0.046266958,48400,34000,66500
+2307,early childhood education,education,Education,157079,113460,0.049350649,35300,27000,45800
+2308,science and computer teacher education,education,Education,56477,36224,0.042199894,46000,35000,61000
+2309,secondary teacher education,education,Education,224262,129486,0.043755677,45000,34000,60000
+2310,special needs education,education,Education,149689,108272,0.047144655,42000,34000,53000
+2311,social science or history teacher education,education,Education,127022,78785,0.046013199,45000,33000,64000
+2312,teacher education: multiple levels,education,Education,88067,58885,0.033356863,40000,30000,51000
+2313,language and drama education,education,Education,181445,111347,0.048080293,42000,32000,54000
+2314,art and music education,education,Education,231861,155159,0.040973373,42600,32000,56000
+2399,miscellaneous education,education,Education,225553,126054,0.039215238,50000,35600,71000
+3501,library science,education,Education,16193,7091,0.094842992,40000,30000,55000

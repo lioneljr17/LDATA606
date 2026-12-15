@@ -1,0 +1,6 @@
+level,career_field,n_majors,total_employed,major_median_earnings_wtd,major_unemployment_rate_wtd,major_median_earnings_mean,major_unemployment_rate_mean,median_earnings_median,median_earnings_sd,median_earnings_min,median_earnings_max,unemployment_median,unemployment_sd,unemployment_min,unemployment_max
+"national, major-level (not state-level)",Technology,11,1410607,70471.8217,0.0536,66272.7273,0.0594,66000,11790.5972,50000,92000,0.0557,0.0182,0.0249,0.0903
+"national, major-level (not state-level)",Engineering,29,2621966,77783.1223,0.0527,77758.6207,0.0506,75000,14080.5214,60000,125000,0.0498,0.0158,0,0.086
+"national, major-level (not state-level)",Healthcare,12,2192692,61725.3664,0.0329,56458.3333,0.0472,50000,16851.569,42000,106000,0.05,0.0158,0.0263,0.07
+"national, major-level (not state-level)",Finance,13,7529851,60053.4048,0.0545,60615.3846,0.0545,60000,7331.8763,49000,72000,0.0534,0.0076,0.0433,0.0714
+"national, major-level (not state-level)",Education,16,2833199,42535.8597,0.0423,43831.25,0.0468,42800,5174.0015,35300,58000,0.0438,0.0232,0,0.1017

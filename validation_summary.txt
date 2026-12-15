@@ -1,0 +1,140 @@
+VALIDATION SUMMARY - data_cleaning.R
+====================================
+
+1. BLS INPUT
+  Raw rows: 37408; detailed rows (o_group == 'detailed'): 36168
+  Distinct areas (raw): 54
+
+2. SUPPRESSION CODES (all detailed rows, before scope filters)
+  '**' = suppressed/unavailable, '*' = wage unavailable, '#' = wage at/above top-code cap (reported separately)
+# A tibble: 5 × 5
+  variable     n_double_star n_star n_hash n_na_in_file
+  <chr>                <int>  <int>  <int>        <int>
+1 tot_emp               1318      0      0            0
+2 jobs_1000             1318      0      0            0
+3 loc_quotient          1318      0      0            0
+4 a_mean                   0    624     92            0
+5 a_median                 0    624     92            0
+
+  Unexplained NAs after numeric conversion (should be 0): tot_emp=0, jobs_1000=0, loc_quotient=0, a_mean=0, a_median=0
+
+3. AREA SCOPE
+  Territories present in file and EXCLUDED: Guam, Puerto Rico, Virgin Islands
+  Detailed rows dropped for territories: 945
+  Areas kept (50 states + DC expected = 51): 51
+  DC present: TRUE
+
+4. OCCUPATION MAPPING (approved; career_field != 'Excluded')
+  Occupations mapped per field (mapping file):
+# A tibble: 5 × 2
+  career_field n_occ_codes
+  <chr>              <int>
+1 Technology            20
+2 Engineering           18
+3 Healthcare            48
+4 Finance               16
+5 Education             50
+  Mapped codes not found in BLS detailed rows: 0
+  Detailed state rows after mapping + territory exclusion: 6699
+  Duplicate area x occ_code rows (should be 0): 0
+
+5. MISSING VALUES WITHIN ANALYSIS SCOPE (mapped occupations, 51 areas), after conversion
+# A tibble: 5 × 3
+  variable     n_rows n_missing
+  <chr>         <int>     <int>
+1 tot_emp        6699       257
+2 jobs_1000      6699       257
+3 loc_quotient   6699       257
+4 a_mean         6699       232
+5 a_median       6699       232
+  Top-coded '#' A_MEDIAN rows in scope: 92; '#' A_MEAN rows in scope: 92
+  '#' wages are treated as NA in the weighted mean (true value is >= cap, so wages for those
+  occupations are excluded rather than understated). They are counted in the missing-wage share.
+  Top-coded A_MEDIAN rows by field:
+# A tibble: 1 × 2
+  career_field n_topcoded_a_median
+  <chr>                      <int>
+1 Healthcare                    92
+
+6. MAJORS FILE
+  Data rows read: 173; rows with unquoted commas repaired in memory (raw file untouched): 2
+  Repaired major codes: 5102, 5701
+  Column types numeric (total, employed, median, unemployment_rate, p25th, p75th): TRUE
+  NA cells in majors: 0
+  Majors per field (81 expected overall):
+# A tibble: 5 × 2
+  career_field n_majors
+  <chr>           <int>
+1 Technology         11
+2 Engineering        29
+3 Healthcare         12
+4 Finance            13
+5 Education          16
+  Total mapped majors: 81; excluded majors: 92
+  Weighting: employment-weighted (weights = `employed`) means of median earnings and
+  unemployment_rate are used in major_* columns; simple means are in major_summary.csv for reference.
+
+7. KEYS, COVERAGE, DUPLICATES
+  Duplicate state x field keys: 0
+  Rows: 255 (expected 255 = 51 areas x 5 fields; plan expects 255)
+  Distinct states/areas: 51
+  Rows per field:
+# A tibble: 5 × 2
+  career_field n_states
+  <fct>           <int>
+1 Technology         51
+2 Engineering        51
+3 Healthcare         51
+4 Finance            51
+5 Education          51
+  Missing state x field combinations: 0
+
+8. MISSINGNESS PER COLUMN (project_data.csv)
+# A tibble: 15 × 3
+   column                       n_missing pct_missing
+   <chr>                            <int>       <dbl>
+ 1 state                                0           0
+ 2 career_field                         0           0
+ 3 total_employment                     0           0
+ 4 jobs_per_1000                        0           0
+ 5 avg_salary                           0           0
+ 6 location_quotient                    0           0
+ 7 n_occupations                        0           0
+ 8 n_occupations_with_wage              0           0
+ 9 n_occupations_topcoded               0           0
+10 n_occupations_emp_suppressed         0           0
+11 share_emp_missing_wage               0           0
+12 major_n_majors                       0           0
+13 major_median_earnings                0           0
+14 major_unemployment_rate              0           0
+15 opportunity_score                    0           0
+
+9. RANGE CHECKS (project_data.csv)
+# A tibble: 6 × 4
+  variable                     min     median        max
+  <chr>                      <dbl>      <dbl>      <dbl>
+1 total_employment        2690      50380     716450    
+2 jobs_per_1000              6.11      29.5       67.4  
+3 avg_salary             52990.    100627.    150655.   
+4 location_quotient          0.570      1.08       4.89 
+5 share_emp_missing_wage     0          0          0.143
+6 opportunity_score         -3.46      -0.445     10.4  
+  avg_salary outside [20,000, 300,000]: 0
+  location_quotient <= 0: 0; > 10: 0
+  jobs_per_1000 <= 0: 0
+  share_emp_missing_wage outside [0,1]: 0
+  Rows with any '#' top-coded occupation wage: 37
+  Rows with share_emp_missing_wage > 0.25: 0
+  Opportunity score mean (should be ~0): 0
+
+10. NOTES
+  - Territories (Guam, Puerto Rico, Virgin Islands) excluded; scope is 50 states + DC.
+  - Suppressed TOT_EMP/JOBS_1000/LOC_QUOTIENT ('**') are NA; sums use na.rm = TRUE, so employment and
+    jobs_per_1000 are lower bounds where occupations are suppressed (see n_occupations_emp_suppressed).
+  - '*' and '#' wages are NA. '#' means the wage is at/above the top-code cap; those occupations are
+    excluded from avg_salary (which may understate wages) and counted in n_occupations_topcoded.
+  - avg_salary = employment-weighted mean of annual MEDIAN wage across mapped occupations (weights = TOT_EMP
+    among occupations with non-missing wage); location_quotient weighted the same way over non-missing LQ.
+  - opportunity_score = z(avg_salary) + z(jobs_per_1000) + z(location_quotient), z over all rows; unemployment excluded.
+  - major_* columns are NATIONAL by field (identical for every state within a field); not state-level observations.
+  - Business -> Finance mapping is broad (general business, management, marketing, etc.).

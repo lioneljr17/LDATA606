@@ -1,0 +1,612 @@
+---
+title: "College Majors, Salary Outcomes, and State-Level Career Opportunities"
+subtitle: "DATA 606 Final Project — Stage 5 Report"
+author: "Lionel Desroses"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_depth: 3
+    toc_float: true
+    number_sections: true
+    theme: readable
+    highlight: tango
+    df_print: paged
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  fig.align = "center",
+  fig.width = 9,
+  fig.height = 6,
+  dpi = 300
+)
+
+# Load required libraries
+library(tidyverse)
+library(knitr)
+library(broom)
+library(car)
+library(sandwich)
+
+# Ensure relative paths and load project datasets
+p_data       <- read_csv("project_data.csv", show_col_types = FALSE)
+m_clean      <- read_csv("majors_clean.csv", show_col_types = FALSE)
+m_summary    <- read_csv("major_summary.csv", show_col_types = FALSE)
+occ_map      <- read_csv("occupation_mapping.csv", show_col_types = FALSE)
+eda_field    <- read_csv("output/eda_summary_by_field.csv", show_col_types = FALSE)
+eda_nat      <- read_csv("output/eda_national_major_by_field.csv", show_col_types = FALSE)
+anova_res    <- read_csv("output/anova_summary.csv", show_col_types = FALSE)
+tukey_res    <- read_csv("output/tukey_hsd.csv", show_col_types = FALSE)
+reg_coefs    <- read_csv("output/regression_coefficients.csv", show_col_types = FALSE)
+reg_fit      <- read_csv("output/regression_fit.csv", show_col_types = FALSE)
+reg_vif      <- read_csv("output/vif.csv", show_col_types = FALSE)
+reg_fe       <- read_csv("output/regression_state_fixed_effects.csv", show_col_types = FALSE)
+nat_tests    <- read_csv("output/national_major_tests.csv", show_col_types = FALSE)
+top10_df     <- read_csv("output/top10_overall.csv", show_col_types = FALSE)
+top5_df      <- read_csv("output/top5_per_field.csv", show_col_types = FALSE)
+state_opp_df <- read_csv("output/state_opportunity_summary.csv", show_col_types = FALSE)
+sens_df      <- read_csv("output/opportunity_sensitivity.csv", show_col_types = FALSE)
+
+# Formatting helper functions for inline R
+fmt_curr <- function(x) paste0("$", formatC(round(x), format = "d", big.mark = ","))
+fmt_num  <- function(x, d = 2) formatC(x, format = "f", digits = d)
+fmt_pct  <- function(x, d = 2) paste0(formatC(x * 100, format = "f", digits = d), "%")
+
+# Summary variables for inline references
+n_total_obs    <- nrow(p_data)
+n_states       <- length(unique(p_data$state))
+n_fields       <- length(unique(p_data$career_field))
+n_nat_majors   <- nrow(m_clean)
+n_mapped_soc   <- nrow(filter(occ_map, career_field != "Excluded"))
+
+# Field-level state wage means
+sal_tech  <- filter(eda_field, career_field == "Technology" & variable == "avg_salary")$mean
+sal_eng   <- filter(eda_field, career_field == "Engineering" & variable == "avg_salary")$mean
+sal_heal  <- filter(eda_field, career_field == "Healthcare" & variable == "avg_salary")$mean
+sal_fin   <- filter(eda_field, career_field == "Finance" & variable == "avg_salary")$mean
+sal_edu   <- filter(eda_field, career_field == "Education" & variable == "avg_salary")$mean
+
+# National major earnings and unemployment (weighted)
+nat_eng_earn  <- filter(m_summary, career_field == "Engineering")$major_median_earnings_wtd
+nat_edu_earn  <- filter(m_summary, career_field == "Education")$major_median_earnings_wtd
+nat_eng_unemp <- filter(m_summary, career_field == "Engineering")$major_unemployment_rate_wtd
+nat_heal_unemp<- filter(m_summary, career_field == "Healthcare")$major_unemployment_rate_wtd
+
+# ANOVA & Regression statistics
+state_anova_f   <- filter(anova_res, term == "career_field")$statistic
+state_anova_p   <- filter(anova_res, term == "career_field")$p.value
+state_anova_eta <- filter(anova_res, term == "career_field")$eta_sq
+
+reg_m1_r2    <- filter(reg_fit, model == "Model 1 (untransformed)")$r.squared
+reg_m1_adjr2 <- filter(reg_fit, model == "Model 1 (untransformed)")$adj.r.squared
+reg_m1_f     <- filter(reg_fit, model == "Model 1 (untransformed)")$statistic
+
+nat_earn_f   <- filter(nat_tests, outcome == "median_earnings" & test == "One-way ANOVA")$statistic
+nat_earn_p   <- filter(nat_tests, outcome == "median_earnings" & test == "One-way ANOVA")$p_value
+nat_earn_eta <- filter(nat_tests, outcome == "median_earnings" & test == "One-way ANOVA")$eta_sq
+
+nat_unemp_f  <- filter(nat_tests, outcome == "unemployment_rate" & test == "One-way ANOVA")$statistic
+nat_unemp_p  <- filter(nat_tests, outcome == "unemployment_rate" & test == "One-way ANOVA")$p_value
+```
+
+---
+
+# Abstract {.unnumbered}
+
+```{r abstract-text, echo=FALSE}
+abstract_content <- "This study examines the relationship between undergraduate college majors, occupational earnings, and state-level career opportunities across five defined fields: Technology, Engineering, Healthcare, Finance, and Education. Using major-level data from the American Community Survey (ACS, as compiled by FiveThirtyEight; 81 mapped majors) and occupational labor market records from the U.S. Bureau of Labor Statistics Occupational Employment and Wage Statistics (BLS OEWS, May 2025, 255 state-by-field observations spanning all 50 states and the District of Columbia), we evaluate compensation differentials, employment concentration, and geographic specialization. At the national major level, median earnings differ significantly across fields (one-way ANOVA F(4, 76) = 22.01, p < 0.001, eta^2 = 0.537), with Engineering posting the highest weighted median earnings ($77,783) and Education the lowest ($42,536). In contrast, national major unemployment rates do not differ significantly across fields (F(4, 76) = 1.22, p = 0.308), exhibiting a weak association with earnings (r = -0.200). At the state occupational level, annual median salary varies substantially across fields (F(4, 250) = 92.34, p < 0.001, eta^2 = 0.596), ranging from a mean of $71,335 in Education to $121,006 in Healthcare. A multiple linear regression model indicates that career field, job density (+$677 per job per 1,000), and location quotient (+$7,483 per unit) explain 71.1% of the variance in state-level wages (adjusted R^2 = 0.711). A transparent standardized composite opportunity index identifies high-opportunity regional clusters, led overall by the District of Columbia (Technology), New Mexico (Engineering), and Washington (Technology). Sensitivity analyses across seven alternative weighting models show highly correlated rankings (Spearman rho = 0.917 to 1.000) but a less stable top 10 (70% to 100% overlap). Because employment counts reflect filled positions rather than open vacancies, results represent observational labor market screening indices rather than causal guarantees or prescriptive career advice."
+
+abstract_words <- strsplit(abstract_content, "\\s+")[[1]]
+abstract_word_count <- length(abstract_words)
+```
+
+`r abstract_content`
+
+**Abstract Word Count:** `r abstract_word_count` words (verified < 300 words).
+
+---
+
+# Introduction
+
+The transition from higher education to the labor market represents one of the most critical economic investments made by college students. Prospective graduates face two interconnected decisions: choosing an academic major and selecting a geographic labor market in which to build their careers. While academic majors provide domain-specific human capital, the returns to that education depend on regional industry composition, employer demand, and geographic concentration of employment.
+
+This project investigates how undergraduate college majors relate to national earnings and unemployment rates, and evaluates how state-level labor markets vary across five high-employment career fields: **Technology**, **Engineering**, **Healthcare**, **Finance**, and **Education**. By integrating national major-level data from the American Community Survey (ACS) with detailed state-level occupational data from the U.S. Bureau of Labor Statistics (BLS) Occupational Employment and Wage Statistics (OEWS) survey, this study addresses both field-level disparities and regional variations.
+
+The analysis is observational and descriptive. It identifies empirical associations in wage structures and geographic job densities without asserting causal claims or guaranteeing individual employment outcomes.
+
+---
+
+# Research Questions
+
+This study addresses four primary research questions:
+
+1. **Academic Major Earnings & Unemployment Disparities:**  
+   Do median earnings and unemployment rates differ significantly across career fields at the national major level? Is there an association between a major's median earnings and its unemployment rate?
+2. **State-Level Occupational Wage Variation:**  
+   Do state-level average median annual salaries differ significantly across the five career fields (a one-way comparison across fields; a state fixed-effects check is reported in the regression section)?
+3. **Predictors of State Occupational Compensation:**  
+   To what extent do career field categorization, employment density (jobs per 1,000), and industrial specialization (location quotient) explain variation in state-level occupational salaries?
+4. **Geographic Career Opportunity Identification:**  
+   Which states offer the most favorable combinations of compensation, job density, and relative specialization for each career field, and how sensitive are these rankings to alternative weighting methodologies?
+
+---
+
+# Data and Methods
+
+## Data Sources
+
+The study integrates two authoritative public labor market datasets:
+
+1. **BLS OEWS State Occupational Data (May 2025 Release):**  
+   Published by the U.S. Bureau of Labor Statistics (`oesm25st/oesm25st/state_M2025_dl.xlsx`, sheet `state_M2025_dl`), containing 37,408 rows (all occupation levels, including 829 detailed Standard Occupational Classification (SOC) occupations) for all U.S. states and territories. Variables include total employment (`TOT_EMP`), employment per 1,000 jobs (`JOBS_1000`), location quotient (`LOC_QUOTIENT`), and annual median wages (`A_MEDIAN`).
+2. **ACS / FiveThirtyEight College Majors Dataset:**  
+   Compiled from the U.S. Census Bureau's 2010–2012 American Community Survey Public Use Microdata Sample (PUMS) and curated by FiveThirtyEight (`data/all-ages.csv`). The dataset contains 173 undergraduate majors with variables including total degree holders (`Total`), employed graduates (`Employed`), unemployment rate (`Unemployment_rate`), and median earnings (`Median`).
+
+**Processing pipeline:**
+
+1. BLS OEWS May 2025 state file (37,408 rows) is filtered to detailed occupations in the 50 states and DC.
+2. SOC codes map the occupations to the five fields (`occupation_mapping.csv`).
+3. Occupations are aggregated to state-by-field rows (`project_data.csv`, 255 rows).
+4. The ACS/FiveThirtyEight majors file (173 majors) is filtered and mapped to 81 majors in the same five fields, then summarized nationally by field (`major_summary.csv`).
+5. The state data feed the ANOVA, regression and opportunity index. The national major data are analyzed separately.
+
+## Standard Occupational Classification (SOC) Mapping
+
+To eliminate ambiguous keyword matching, detailed SOC codes were systematically mapped to the five target career fields. A total of `r n_mapped_soc` detailed occupations were classified:
+
+- **Technology (`r nrow(filter(occ_map, career_field == "Technology"))` occupations):** Computer and mathematical occupations (`15-12xx` computer occupations plus `15-2xxx` mathematical and data science occupations).
+- **Engineering (`r nrow(filter(occ_map, career_field == "Engineering"))` occupations):** Professional engineering occupations (`17-2xxx`). Drafters and technicians (`17-3xxx`) were excluded.
+- **Healthcare (`r nrow(filter(occ_map, career_field == "Healthcare"))` occupations):** Healthcare practitioners (`29-1xxx`, including physicians, registered nurses, and pharmacists) and other health diagnosing and treating practitioners (`29-9xxx`). Support workers (`31-xxxx`), technologists (`29-2xxx`), and veterinarians were excluded.
+- **Finance (`r nrow(filter(occ_map, career_field == "Finance"))` occupations):** Financial specialists (`13-2xxx`), financial managers (`11-3031`), and actuaries (`15-2011`). General business operations (`13-1xxx`) were excluded.
+- **Education (`r nrow(filter(occ_map, career_field == "Education"))` occupations):** Instructional faculty, primary/secondary teachers, and postsecondary education administrators (`25-1xxx`, `25-2xxx`, `11-9033`). Library and instructional support roles (`25-3xxx`, `25-4xxx`, `25-9xxx`) were excluded.
+
+```{r table-occ-mapping, echo=FALSE}
+occ_summary <- occ_map %>%
+  filter(career_field != "Excluded") %>%
+  group_by(career_field) %>%
+  summarise(
+    Occupations_Mapped = n(),
+    Example_Occupations = paste(head(occ_title, 3), collapse = "; ")
+  ) %>%
+  arrange(desc(Occupations_Mapped))
+
+kable(occ_summary, caption = "Table 1: SOC Occupation Mapping Summary by Career Field")
+```
+
+## Academic Majors Mapping
+
+The 173 ACS undergraduate majors were filtered to the `r n_nat_majors` majors corresponding directly to the five fields:
+- `Computers & Mathematics` $\rightarrow$ **Technology** (`r filter(m_summary, career_field == "Technology")$n_majors` majors)
+- `Engineering` $\rightarrow$ **Engineering** (`r filter(m_summary, career_field == "Engineering")$n_majors` majors)
+- `Health` $\rightarrow$ **Healthcare** (`r filter(m_summary, career_field == "Healthcare")$n_majors` majors)
+- `Business` $\rightarrow$ **Finance** (`r filter(m_summary, career_field == "Finance")$n_majors` majors; note that general business majors are included)
+- `Education` $\rightarrow$ **Education** (`r filter(m_summary, career_field == "Education")$n_majors` majors)
+
+## Aggregation and Weighting
+
+For each state $i$ and career field $j$, occupational records were aggregated as follows:
+- **Total Employment:** Sum of occupation-level employment: $\text{total\_employment}_{ij} = \sum_{k} \text{TOT\_EMP}_{ijk}$
+- **Jobs per 1,000:** Sum of occupation-level jobs per 1,000: $\text{jobs\_per\_1000}_{ij} = \sum_{k} \text{JOBS\_1000}_{ijk}$
+- **Average Median Salary:** Employment-weighted mean of occupational annual median wages:
+  $$\text{avg\_salary}_{ij} = \frac{\sum_{k} (\text{TOT\_EMP}_{ijk} \times \text{A\_MEDIAN}_{ijk})}{\sum_{k} \text{TOT\_EMP}_{ijk}}$$
+- **Location Quotient:** Employment-weighted mean of occupational location quotients:
+  $$\text{location\_quotient}_{ij} = \frac{\sum_{k} (\text{TOT\_EMP}_{ijk} \times \text{LOC\_QUOTIENT}_{ijk})}{\sum_{k} \text{TOT\_EMP}_{ijk}}$$
+- **National Major Metrics:** Employment-weighted by `Employed` graduates within each field.
+
+## Handling Suppressed and Top-Coded Values
+
+- **Suppressed Employment (`**`):** BLS suppresses employment figures when confidentiality or sampling thresholds are not met (257 state-occupation rows). These were set to `NA`; summed employment and job density in affected rows represent conservative lower bounds.
+- **Missing Wage (`*`):** 232 state-occupation rows lacked wage data and were excluded from weighted wage calculations. The maximum employment share with missing wages in any aggregated cell was 14.3% (well below the 25% threshold).
+- **Top-Coded Wages (`#`):** BLS assigns `#` to annual wages at or above its top-code threshold (typically $\ge \$239,200$). All 92 instances occurred in Healthcare across 37 states (e.g., surgeons, anesthesiologists). These were treated as `NA` in wage averaging, which may cause Healthcare salaries to be slightly understated.
+
+## Scope of Analysis
+
+The geographic scope encompasses all **`r n_states` areas** (50 U.S. states plus the District of Columbia), yielding exactly **`r n_total_obs` state-by-field observations** (`r n_states` areas $\times$ `r n_fields` career fields). U.S. territories (Guam, Puerto Rico, Virgin Islands; 945 records) were excluded. This resolves the initial proposal's approximation of "about 250–350 cases" to an exact analytical sample of `r n_total_obs`.
+
+---
+
+# Variables
+
+```{r variables-table, echo=FALSE}
+var_desc <- tibble(
+  Level = c(rep("State × Field (N = 255)", 5), rep("National Major (N = 81)", 3)),
+  Variable = c("state", "career_field", "avg_salary", "jobs_per_1000", "location_quotient",
+               "major", "major_median_earnings", "major_unemployment_rate"),
+  Type = c("Categorical", "Categorical", "Numeric (Continuous)", "Numeric (Continuous)", "Numeric (Continuous)",
+           "Categorical", "Numeric (Continuous)", "Numeric (Continuous)"),
+  Description = c(
+    "50 U.S. states and District of Columbia",
+    "5 career fields: Technology, Engineering, Healthcare, Finance, Education",
+    "Employment-weighted mean annual median wage (in USD)",
+    "Sum of occupation-level jobs per 1,000 total state employment",
+    "Employment-weighted ratio of state field share to national field share",
+    "Specific undergraduate degree program name (81 distinct majors)",
+    "National median earnings of bachelor's degree holders (in USD)",
+    "National unemployment rate of bachelor's degree holders (proportion)"
+  )
+)
+
+kable(var_desc, caption = "Table 2: Description of State-Level and National Major-Level Variables")
+```
+
+---
+
+# Descriptive Statistics and Exploratory Data Analysis
+
+## State-Level Summary Statistics by Career Field
+
+Across all `r n_total_obs` state-by-field observations, median salaries range from `r fmt_curr(min(p_data$avg_salary))` (Education in Oklahoma) to `r fmt_curr(max(p_data$avg_salary))` (Healthcare in California), with an overall median of `r fmt_curr(median(p_data$avg_salary))` and mean of `r fmt_curr(mean(p_data$avg_salary))`.
+
+Mean state salaries by career field are:
+- **Healthcare:** `r fmt_curr(sal_heal)` (SD: `r fmt_curr(filter(eda_field, career_field == "Healthcare" & variable == "avg_salary")$sd)`)
+- **Engineering:** `r fmt_curr(sal_eng)` (SD: `r fmt_curr(filter(eda_field, career_field == "Engineering" & variable == "avg_salary")$sd)`)
+- **Technology:** `r fmt_curr(sal_tech)` (SD: `r fmt_curr(filter(eda_field, career_field == "Technology" & variable == "avg_salary")$sd)`)
+- **Finance:** `r fmt_curr(sal_fin)` (SD: `r fmt_curr(filter(eda_field, career_field == "Finance" & variable == "avg_salary")$sd)`)
+- **Education:** `r fmt_curr(sal_edu)` (SD: `r fmt_curr(filter(eda_field, career_field == "Education" & variable == "avg_salary")$sd)`)
+
+```{r table-eda-state, echo=FALSE}
+eda_table_disp <- eda_field %>%
+  mutate(
+    Formatted_Mean = case_when(
+      variable == "avg_salary" ~ fmt_curr(mean),
+      TRUE ~ formatC(mean, format = "f", digits = 2)
+    ),
+    Formatted_Median = case_when(
+      variable == "avg_salary" ~ fmt_curr(median),
+      TRUE ~ formatC(median, format = "f", digits = 2)
+    ),
+    Formatted_SD = case_when(
+      variable == "avg_salary" ~ fmt_curr(sd),
+      TRUE ~ formatC(sd, format = "f", digits = 2)
+    ),
+    Formatted_IQR = case_when(
+      variable == "avg_salary" ~ fmt_curr(iqr),
+      TRUE ~ formatC(iqr, format = "f", digits = 2)
+    ),
+    Formatted_Min = case_when(
+      variable == "avg_salary" ~ fmt_curr(min),
+      TRUE ~ formatC(min, format = "f", digits = 2)
+    ),
+    Formatted_Max = case_when(
+      variable == "avg_salary" ~ fmt_curr(max),
+      TRUE ~ formatC(max, format = "f", digits = 2)
+    )
+  ) %>%
+  select(
+    Career_Field = career_field,
+    Metric = variable,
+    N = n,
+    Mean = Formatted_Mean,
+    Median = Formatted_Median,
+    SD = Formatted_SD,
+    IQR = Formatted_IQR,
+    Min = Formatted_Min,
+    Max = Formatted_Max
+  )
+
+kable(eda_table_disp, caption = "Table 3: State-Level Summary Statistics by Career Field (N = 51 States per Field)")
+```
+
+## National Major-Level Summary Statistics
+
+```{r table-eda-nat, echo=FALSE}
+nat_table_disp <- eda_nat %>%
+  select(career_field, n_majors, total_employed, major_median_earnings_wtd, major_unemployment_rate_wtd,
+         median_earnings_mean = major_median_earnings_mean, unemployment_mean = major_unemployment_rate_mean) %>%
+  mutate(
+    total_employed = formatC(total_employed, format = "d", big.mark = ","),
+    major_median_earnings_wtd = fmt_curr(major_median_earnings_wtd),
+    major_unemployment_rate_wtd = fmt_pct(major_unemployment_rate_wtd),
+    median_earnings_mean = fmt_curr(median_earnings_mean),
+    unemployment_mean = fmt_pct(unemployment_mean)
+  )
+
+kable(nat_table_disp, caption = "Table 4: National Academic Major Summary by Career Field (N = 81 Majors)")
+```
+
+## Exploratory Data Visualizations
+
+### Distribution of State Occupational Salaries
+
+The overall salary distribution is centered near `r fmt_curr(mean(p_data$avg_salary))`. A distinct lower cluster of 35 values falls below $75,000, 34 of which belong to Education.
+
+```{r fig1-salary-hist, echo=FALSE, fig.cap="Figure 1: Distribution of State-Level Average Median Salary (N = 255)"}
+knitr::include_graphics("figures/fig1_salary_histogram.png")
+```
+
+### Salary Variation across Career Fields
+
+Healthcare and Engineering display the highest median salaries, while Education shows the lowest compensation. California, DC, Washington, New York, and Massachusetts frequently appear as high-earning outliers across multiple fields.
+
+```{r fig2-salary-box, echo=FALSE, fig.cap="Figure 2: Boxplots of State-Level Average Median Salary by Career Field"}
+knitr::include_graphics("figures/fig2_salary_boxplot_by_field.png")
+```
+
+### National Major Earnings vs. Unemployment
+
+Across the `r n_nat_majors` national majors, median earnings range from `r fmt_curr(min(m_clean$median))` to `r fmt_curr(max(m_clean$median))` (Petroleum Engineering), while unemployment rates range from `r fmt_pct(min(m_clean$unemployment_rate))` to `r fmt_pct(max(m_clean$unemployment_rate))` (School Student Counseling). The linear correlation is weak ($r = -0.200, p = 0.073$).
+
+```{r fig3-scatter, echo=FALSE, fig.cap="Figure 3: National Major Median Earnings vs. Unemployment Rate (N = 81 Majors, ACS)"}
+knitr::include_graphics("figures/fig3_national_major_earnings_vs_unemployment.png")
+```
+
+### State-by-Field Salary Heatmap
+
+Between-field wage disparities exceed state-to-state variations within most fields. Overall state averages range from `r fmt_curr(min(state_opp_df$mean_avg_salary))` (Mississippi) to `r fmt_curr(max(state_opp_df$mean_avg_salary))` (California).
+
+```{r fig4-heatmap, echo=FALSE, fig.cap="Figure 4: Heatmap of Average Median Salary by State and Career Field"}
+knitr::include_graphics("figures/fig4_heatmap_state_by_field.png")
+```
+
+### Multi-Metric Field Comparison
+
+Mean job density is highest in Healthcare (`r fmt_num(filter(eda_field, career_field == "Healthcare" & variable == "jobs_per_1000")$mean)` jobs per 1,000) and lowest in Engineering (`r fmt_num(filter(eda_field, career_field == "Engineering" & variable == "jobs_per_1000")$mean)` jobs per 1,000).
+
+```{r fig5-comparison, echo=FALSE, fig.cap="Figure 5: Cross-Field Comparison of Salary, Job Density, and National Unemployment"}
+knitr::include_graphics("figures/fig5_comparison_by_field.png")
+```
+
+---
+
+# Statistical Analysis
+
+## Part A: One-Way ANOVA of State Salaries across Career Fields
+
+### Hypotheses
+- **Null Hypothesis ($H_0$):** True mean average median salary is identical across all five career fields ($\mu_{\text{Tech}} = \mu_{\text{Eng}} = \mu_{\text{Health}} = \mu_{\text{Fin}} = \mu_{\text{Edu}}$).
+- **Alternative Hypothesis ($H_1$):** At least one career field has a different mean salary.
+
+### Assumption Testing
+1. **Normality of Residuals:** The Shapiro-Wilk test on ANOVA residuals yields $W = 0.9417, p < 0.0001$, rejecting exact residual normality. The Q-Q plot shows the departure is in the upper tail (a few high-salary states). With $n = 51$ states per field, the Central Limit Theorem supports approximate normality of group means.
+2. **Homogeneity of Variance:** Levene's test (centered at median) yields $F(4, 250) = 1.408, p = 0.232$, confirming that equal variance across groups cannot be rejected. Bartlett's test is marginally non-significant ($K^2 = 8.757, p = 0.067$).
+
+```{r fig6-anova-qq, echo=FALSE, fig.cap="Figure 6: Normal Q-Q Plot of ANOVA Model Residuals"}
+knitr::include_graphics("figures/fig6_anova_qq.png")
+```
+
+### ANOVA Results and Post-Hoc Tests
+The one-way ANOVA indicates significant differences in state-level salaries across fields ($F(4, 250) = `r fmt_num(state_anova_f)`$, $p = `r formatC(state_anova_p, format = 'e', digits = 2)`$, $\eta^2 = `r fmt_num(state_anova_eta, 3)`$). Career field accounts for approximately 59.6% of the total variance in state-level salaries.
+
+```{r table-anova, echo=FALSE}
+kable(anova_res, caption = "Table 5: One-Way ANOVA Summary for State Average Median Salary")
+```
+
+```{r table-tukey, echo=FALSE}
+tukey_disp <- tukey_res %>%
+  mutate(across(c(estimate, conf.low, conf.high), fmt_curr),
+         adj.p.value = formatC(adj.p.value, format = "e", digits = 2))
+
+kable(tukey_disp, caption = "Table 6: Tukey HSD Pairwise Comparisons of Career Field Salaries")
+```
+
+Post-hoc Tukey HSD tests confirm that 8 of 10 pairwise comparisons differ significantly ($p < 0.001$). Only **Engineering vs. Technology** ($+\$6,304, p = 0.142$) and **Finance vs. Technology** ($-\$5,080, p = 0.337$) are statistically indistinguishable.
+
+### Robustness Checks
+To account for residual non-normality:
+- **Welch's ANOVA (unequal variances):** $F(4.00, 124.36) = 119.59, p < 0.0001$.
+- **Kruskal-Wallis Non-Parametric Test:** $H(4) = 151.02, p < 0.0001$.
+
+Both robustness checks strongly confirm the primary ANOVA finding.
+
+---
+
+## Part B: Multiple Linear Regression Modeling of State Salaries
+
+To determine how career fields, job availability, and industrial concentration relate to compensation, multiple linear regression models were fitted.
+
+### Model Specification
+- **Baseline Model (Model 1):**  
+  $$\text{avg\_salary} = \beta_0 + \sum_{j \neq \text{Edu}} \beta_j \text{Field}_j + \beta_{\text{jobs}} \text{jobs\_per\_1000} + \beta_{\text{LQ}} \text{location\_quotient} + \epsilon$$
+  *Education* serves as the reference category ($~\$71,335$).
+
+### Skewness and Transformation Evaluation
+Predictor skewness was evaluated: `jobs_per_1000` exhibits skewness of 0.070, while `location_quotient` exhibits right-skewness of 3.854. A log-transformed model (Model 2) was fitted. Because Model 2 improved adjusted $R^2$ by only 0.0086 ($\Delta R^2 < 0.01$), Model 1 was retained for direct interpretability.
+
+```{r table-regression-fit, echo=FALSE}
+kable(reg_fit, caption = "Table 7: Regression Model Fit Comparison (Model 1 Untransformed vs Model 2 Log-Transformed)")
+```
+
+```{r table-regression-coefs, echo=FALSE}
+reg_disp <- reg_coefs %>%
+  filter(model == "Model 1 (untransformed)") %>%
+  select(term, estimate, std.error, statistic, p.value, conf.low, conf.high) %>%
+  mutate(across(c(estimate, std.error, conf.low, conf.high), ~ round(., 2)),
+         statistic = round(statistic, 2),
+         p.value = formatC(p.value, format = "e", digits = 2))
+
+kable(reg_disp, caption = "Table 8: Multiple Linear Regression Coefficients (Model 1, Reference = Education)")
+```
+
+### Coefficient Interpretation
+- **Engineering Premium:** $+\$54,162$ (95% CI: $[\$45,105, \$63,218], p < 0.001$) relative to Education.
+- **Healthcare Premium:** $+\$46,869$ (95% CI: $[\$42,178, \$51,560], p < 0.001$) relative to Education.
+- **Technology Premium:** $+\$38,350$ (95% CI: $[\$33,403, \$43,298], p < 0.001$) relative to Education.
+- **Finance Premium:** $+\$37,256$ (95% CI: $[\$31,506, \$43,005], p < 0.001$) relative to Education.
+- **Job Density (`jobs_per_1000`):** Each additional job per 1,000 is associated with a $+\$677$ increase in average salary ($p < 0.001$).
+- **Location Quotient (`location_quotient`):** Each one-unit increase in location quotient is associated with a $+\$7,483$ increase in average salary ($p < 0.001$).
+
+### Regression Diagnostics and Multicollinearity
+- **Variance Inflation Factor (VIF):** Variance inflation factors are 6.31 for career field (adjusted GVIF$^{1/(2 \times \text{Df})}$ = 1.26), 5.85 for jobs per 1,000 (adjusted 2.42) and 1.74 for location quotient (adjusted 1.32). Jobs per 1,000 and career field are somewhat above the common VIF cutoff of 5 because jobs per 1,000 differs strongly by field, so the jobs-per-1,000 slope is less precisely estimated. Its sign and significance hold under HC3 and state fixed effects, but its size changes (about +$677 in Model 1 and +$338 with state fixed effects).
+- **Heteroskedasticity Robust Standard Errors:** Using HC3 robust standard errors, all coefficients remain highly significant ($p < 0.01$).
+- **Influential Points:** Maximum Cook's distance is $D = 0.086$ (DC Technology), well below the conventional cutoff of 0.5.
+
+```{r fig7-reg-diag, echo=FALSE, fig.cap="Figure 7: Multiple Linear Regression Diagnostic Plots"}
+knitr::include_graphics("figures/fig7_regression_diagnostics.png")
+```
+
+### State Fixed-Effects Robustness Check
+To account for within-state clustering across the five fields, a state fixed-effects model with state-clustered standard errors was estimated. The adjusted $R^2$ rose to 0.895, and all field premiums and predictor slopes remained statistically significant ($p < 0.01$).
+
+---
+
+## Part C: National Major-Level Analysis (Kept Separate)
+
+National major-level outcomes from the ACS/FiveThirtyEight major-level data were analyzed across the $N = 81$ unique majors:
+
+```{r table-nat-tests, echo=FALSE}
+nat_test_disp <- nat_tests %>%
+  mutate(across(c(statistic, df1, df2, eta_sq), ~ round(., 3)),
+         p_value = formatC(p_value, format = "e", digits = 2))
+
+kable(nat_test_disp, caption = "Table 9: Hypothesis Tests on National Academic Major Earnings and Unemployment (N = 81 Majors)")
+```
+
+1. **Major Median Earnings:** Differ significantly across fields ($F(4, 76) = `r fmt_num(nat_earn_f)`$, $p = `r formatC(nat_earn_p, format = 'e', digits = 2)`$, $\eta^2 = `r fmt_num(nat_earn_eta, 3)`$).
+2. **Major Unemployment Rate:** Does not differ significantly across fields ($F(4, 76) = `r fmt_num(nat_unemp_f)`$, $p = `r fmt_num(nat_unemp_p, 3)`$).
+   The Welch ANOVA agrees (p = 0.319), but the Kruskal-Wallis test gives $p = 0.037$, so the evidence of an unemployment difference across fields is not consistent across tests and should be read as weak.
+3. **Earnings-Unemployment Relationship:** Weak and non-significant ($r = -0.200, p = 0.073$; Spearman $\rho = -0.094, p = 0.406$).
+
+```{r fig8-nat-boxes, echo=FALSE, fig.cap="Figure 8: National Major Earnings and Unemployment Distributions by Career Field (ACS/FiveThirtyEight)"}
+knitr::include_graphics("figures/fig8_national_major_boxplots.png")
+```
+
+---
+
+# State-Career Opportunity Analysis
+
+## Composite Opportunity Score Formula
+
+The **Composite Opportunity Score** combines earning power, job availability, and industrial concentration into an equally weighted standardized index:
+
+$$\text{Opportunity Score}_{ij} = z(\text{avg\_salary}_{ij}) + z(\text{jobs\_per\_1000}_{ij}) + z(\text{location\_quotient}_{ij})$$
+
+where $z(X) = (X - \bar{X}) / s_X$.
+
+### Exclusion of Unemployment Rate from State Score
+National major unemployment rates were excluded from the state opportunity score because:
+1. ACS major unemployment is a national aggregate with zero geographic variation across states within a field.
+2. Major unemployment does not vary significantly across career fields ($p = 0.308$) and is virtually uncorrelated with earnings ($r = -0.200$).
+
+## Top 10 Overall State-Career Combinations (Pooled Index)
+
+```{r table-top10, echo=FALSE}
+top10_disp <- top10_df %>%
+  select(rank_overall, state, career_field, avg_salary, jobs_per_1000, location_quotient, opportunity_score) %>%
+  mutate(
+    avg_salary = fmt_curr(avg_salary),
+    jobs_per_1000 = round(jobs_per_1000, 1),
+    location_quotient = round(location_quotient, 2),
+    opportunity_score = round(opportunity_score, 2)
+  )
+
+kable(top10_disp, caption = "Table 10: Top 10 State-Career Combinations Nationwide (Pooled Opportunity Index)")
+```
+
+```{r fig9-top10, echo=FALSE, fig.cap="Figure 9: Top 10 State-Career Combinations Nationwide"}
+knitr::include_graphics("figures/fig9_top10_opportunity.png")
+```
+
+## Top 5 States per Career Field (Within-Field Standardization)
+
+To assess state performance within specific disciplines, scores were standardized within each field:
+
+```{r table-top5, echo=FALSE}
+top5_disp <- top5_df %>%
+  select(career_field, rank_within_field, state, avg_salary, jobs_per_1000, location_quotient, opportunity_score_within) %>%
+  mutate(
+    avg_salary = fmt_curr(avg_salary),
+    jobs_per_1000 = round(jobs_per_1000, 1),
+    location_quotient = round(location_quotient, 2),
+    opportunity_score_within = round(opportunity_score_within, 2)
+  )
+
+kable(top5_disp, caption = "Table 11: Top 5 States within Each Career Field (Within-Field Standardized Index)")
+```
+
+```{r fig11-top5-panel, echo=FALSE, fig.cap="Figure 10: Top 5 States within Each Career Field"}
+knitr::include_graphics("figures/fig11_per_field_top5.png")
+```
+
+## Overall State Labor Market Rankings
+
+Aggregating composite opportunity scores across all five career fields identifies the states with the highest overall labor market strength:
+
+```{r table-state-rankings, echo=FALSE}
+state_rank_disp <- state_opp_df %>%
+  slice(c(1:5, (n()-4):n())) %>%
+  select(state_rank, state, mean_opp_score, mean_avg_salary, mean_jobs_per_1000, mean_location_quotient, best_field) %>%
+  mutate(
+    mean_opp_score = round(mean_opp_score, 2),
+    mean_avg_salary = fmt_curr(mean_avg_salary),
+    mean_jobs_per_1000 = round(mean_jobs_per_1000, 1),
+    mean_location_quotient = round(mean_location_quotient, 2)
+  )
+
+kable(state_rank_disp, caption = "Table 12: Top 5 and Bottom 5 States Overall (Mean Opportunity Score across 5 Fields)")
+```
+
+```{r fig10-opp-heat, echo=FALSE, fig.cap="Figure 11: State Opportunity Score Heatmap (51 States × 5 Career Fields)"}
+knitr::include_graphics("figures/fig10_opportunity_heatmap.png")
+```
+
+## Sensitivity Analysis
+
+To verify that rankings do not depend arbitrarily on equal weighting or z-score standardization, seven alternative weighting configurations and min-max scaling schemes were evaluated:
+
+```{r table-sensitivity, echo=FALSE}
+sens_disp <- sens_df %>%
+  select(scheme, weight_salary, weight_jobs, weight_lq, spearman_rho, pearson_r, top10_overlap_pct, top25_overlap_pct) %>%
+  mutate(
+    across(c(weight_salary, weight_jobs, weight_lq, spearman_rho, pearson_r), ~ round(., 3))
+  )
+
+kable(sens_disp, caption = "Table 13: Robustness of Opportunity Scores across 7 Alternative Weighting and Scaling Schemes")
+```
+
+- **Rank Correlation:** Spearman rank correlations with the baseline index range from $\rho = 0.917$ to $\rho = 1.000$ (all $p < 0.0001$).
+- **Top 10 Overlap:** Across all alternative models, top-10 overlap ranges between 70% and 100% (7 to 10 out of 10).
+- **Interpretation:** While overall rankings are highly stable across schemes, specific rank positions shift slightly. The top combinations should be interpreted as a robust *shortlist* of high-opportunity markets rather than an absolute ordering.
+
+---
+
+# Limitations
+
+1. **Employment Counts vs. Open Vacancies:**  
+   BLS OEWS measures filled employment, not hiring velocity or open vacancies. A high location quotient reflects an established workforce but does not guarantee immediate job openings.
+2. **Geographic and Sector Scope:**  
+   Scores are relative strictly to the 51 analyzed areas (50 states + DC) and 5 mapped fields. Unmapped occupations (e.g., arts, construction, legal) and U.S. territories are not covered.
+3. **Cost of Living and Tax Disparities:**  
+   Wages are reported in nominal dollars and do not adjust for regional price parities, housing costs, or state income tax variations.
+4. **Top-Coded Healthcare Wage Truncation:**  
+   92 high-earning healthcare occupations across 37 states were top-coded (`#`) in BLS data and treated as missing, which may slightly understate Healthcare average salaries.
+5. **Suppressed Employment Records:**  
+   Confidentiality suppressions (`**`, 257 records) mean employment sums and job density values are lower bounds in affected cells.
+6. **Breadth of Business-to-Finance Mapping:**  
+   The ACS Business category includes marketing, management, and general business, which is broader than specialized finance roles.
+7. **Within-State Observation Clustering:**  
+   Each state contributes five observations; within-state labor market correlation was addressed via fixed effects and clustered standard errors, but multi-level random-effects modeling represents an ideal extension.
+8. **Observational Study Design:**  
+   All analyses are cross-sectional and descriptive; no causal inferences regarding economic policy or migration outcomes are warranted.
+9. **Proposal Status:**  
+   The initial draft in `606proposal.Rmd` served as an unvalidated project concept and is completely superseded by this report.
+
+---
+
+# Conclusion
+
+This investigation provides a rigorous, empirical examination of college majors, occupational wages, and state-level labor market opportunities. The primary conclusions are:
+
+1. **National Major Earnings Differ Substantially, but Unemployment Does Not:** Academic major choice is strongly associated with earning power ($\eta^2 = 0.537$), with Engineering and Technology leading compensation. However, unemployment rates show no significant differences across fields ($p = 0.308$) and minimal correlation with earnings ($r = -0.200$).
+2. **State Salaries Reflect Distinct Field Premiums and Market Concentration:** Career fields explain 59.6% of state-level salary variance ($p < 0.001$). Controlling for field, job density ($+\$677$ per job/1k) and industrial specialization ($+\$7,483$ per LQ unit) are significant positive predictors of compensation ($R^2_{\text{adj}} = 0.711$).
+3. **Opportunity Hubs Cluster Regionally:** Standardized opportunity metrics identify distinct regional hubs: Technology in DC, Washington, and Virginia; Engineering in New Mexico and Alaska; Healthcare in West Virginia and Maryland; Finance in DC and New York; and Education in Massachusetts and New England.
+4. **Overall Rankings Are Highly Correlated Across Schemes, but the Exact Top 10 Moves:** Spearman $\rho$ with the baseline is at least 0.917, but top-10 overlap is only 70% to 100%, so the top combinations are a shortlist rather than a precise ordering.
+
+These findings provide prospective students, educators, and policy analysts with an empirical, reproducible baseline for understanding regional labor market dynamics.
+
+---
+
+# References
+
+- **Bureau of Labor Statistics (BLS):** U.S. Department of Labor, *Occupational Employment and Wage Statistics (OEWS) Survey*, May 2025 State Data Release. URL: `https://www.bls.gov/oes/`.
+- **U.S. Census Bureau & FiveThirtyEight:** *American Community Survey (ACS) Public Use Microdata Sample (PUMS)*, 2010–2012; curated in FiveThirtyEight's College Majors Dataset (`all-ages.csv`). URL: `https://github.com/fivethirtyeight/data/tree/master/college-majors`.
+- **R Core Team:** R: A Language and Environment for Statistical Computing. R Foundation for Statistical Computing, Vienna, Austria, 2026.
+- **R Packages:**
+  - Wickham, H. et al. (2019). Welcome to the Tidyverse. *Journal of Open Source Software*, 4(43), 1686.
+  - Fox, J., & Weisberg, S. (2019). *An R Companion to Applied Regression*, Third Edition. Sage, Thousand Oaks CA.
+  - Zeileis, A. (2004). Econometric Computing with HC and HAC Covariance Matrix Estimators. *Journal of Statistical Software*, 11(10), 1-17.
+  - Xie, Y. (2024). *knitr: A General-Purpose Package for Dynamic Report Generation in R*.
+  - Allaire, J. et al. (2024). *rmarkdown: Dynamic Documents for R*.

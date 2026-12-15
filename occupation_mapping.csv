@@ -1,0 +1,239 @@
+occ_code,occ_title,career_field,base_field,decision,review_flag,note
+11-3031,Financial Managers,Finance,Unmapped,included by user (edge case),TRUE,"NOT in base rule (Unmapped). Proposed: Finance (management occupation, SOC major group 11)."
+11-9033,"Education Administrators, Postsecondary",Education,Unmapped,included by user (edge case),TRUE,"NOT in base rule (Unmapped). Proposed: Education (management occupation, SOC major group 11)."
+13-1011,"Agents and Business Managers of Artists, Performers, and Athletes",Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Finance (general business operations such as HR, logistics, marketing; only loosely financial)."
+13-1020,Buyers and Purchasing Agents,Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Finance (general business operations such as HR, logistics, marketing; only loosely financial)."
+13-1031,"Claims Adjusters, Examiners, and Investigators",Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Finance (general business operations such as HR, logistics, marketing; only loosely financial)."
+13-1032,"Insurance Appraisers, Auto Damage",Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Finance (general business operations such as HR, logistics, marketing; only loosely financial)."
+13-1041,Compliance Officers,Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Finance (general business operations such as HR, logistics, marketing; only loosely financial)."
+13-1051,Cost Estimators,Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Finance (general business operations such as HR, logistics, marketing; only loosely financial)."
+13-1071,Human Resources Specialists,Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Finance (general business operations such as HR, logistics, marketing; only loosely financial)."
+13-1074,Farm Labor Contractors,Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Finance (general business operations such as HR, logistics, marketing; only loosely financial)."
+13-1075,Labor Relations Specialists,Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Finance (general business operations such as HR, logistics, marketing; only loosely financial)."
+13-1081,Logisticians,Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Finance (general business operations such as HR, logistics, marketing; only loosely financial)."
+13-1082,Project Management Specialists,Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Finance (general business operations such as HR, logistics, marketing; only loosely financial)."
+13-1111,Management Analysts,Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Finance (general business operations such as HR, logistics, marketing; only loosely financial)."
+13-1121,"Meeting, Convention, and Event Planners",Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Finance (general business operations such as HR, logistics, marketing; only loosely financial)."
+13-1131,Fundraisers,Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Finance (general business operations such as HR, logistics, marketing; only loosely financial)."
+13-1141,"Compensation, Benefits, and Job Analysis Specialists",Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Finance (general business operations such as HR, logistics, marketing; only loosely financial)."
+13-1151,Training and Development Specialists,Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Finance (general business operations such as HR, logistics, marketing; only loosely financial)."
+13-1161,Market Research Analysts and Marketing Specialists,Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Finance (general business operations such as HR, logistics, marketing; only loosely financial)."
+13-1199,"Business Operations Specialists, All Other",Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Finance (general business operations such as HR, logistics, marketing; only loosely financial)."
+13-2011,Accountants and Auditors,Finance,Finance,base SOC rule,FALSE,NA
+13-2020,Property Appraisers and Assessors,Finance,Finance,kept by user (flagged),TRUE,"IN base rule (Finance). Flag: not clearly finance (appraisal, budget analysis, tax examiners/preparers, 'all other')."
+13-2031,Budget Analysts,Finance,Finance,kept by user (flagged),TRUE,"IN base rule (Finance). Flag: not clearly finance (appraisal, budget analysis, tax examiners/preparers, 'all other')."
+13-2041,Credit Analysts,Finance,Finance,base SOC rule,FALSE,NA
+13-2051,Financial and Investment Analysts,Finance,Finance,base SOC rule,FALSE,NA
+13-2052,Personal Financial Advisors,Finance,Finance,base SOC rule,FALSE,NA
+13-2053,Insurance Underwriters,Finance,Finance,base SOC rule,FALSE,NA
+13-2054,Financial Risk Specialists,Finance,Finance,base SOC rule,FALSE,NA
+13-2061,Financial Examiners,Finance,Finance,base SOC rule,FALSE,NA
+13-2071,Credit Counselors,Finance,Finance,base SOC rule,FALSE,NA
+13-2072,Loan Officers,Finance,Finance,base SOC rule,FALSE,NA
+13-2081,"Tax Examiners and Collectors, and Revenue Agents",Finance,Finance,kept by user (flagged),TRUE,"IN base rule (Finance). Flag: not clearly finance (appraisal, budget analysis, tax examiners/preparers, 'all other')."
+13-2082,Tax Preparers,Finance,Finance,kept by user (flagged),TRUE,"IN base rule (Finance). Flag: not clearly finance (appraisal, budget analysis, tax examiners/preparers, 'all other')."
+13-2099,"Financial Specialists, All Other",Finance,Finance,kept by user (flagged),TRUE,"IN base rule (Finance). Flag: not clearly finance (appraisal, budget analysis, tax examiners/preparers, 'all other')."
+15-1211,Computer Systems Analysts,Technology,Technology,base SOC rule,FALSE,NA
+15-1212,Information Security Analysts,Technology,Technology,base SOC rule,FALSE,NA
+15-1221,Computer and Information Research Scientists,Technology,Technology,base SOC rule,FALSE,NA
+15-1231,Computer Network Support Specialists,Technology,Technology,base SOC rule,FALSE,NA
+15-1232,Computer User Support Specialists,Technology,Technology,base SOC rule,FALSE,NA
+15-1241,Computer Network Architects,Technology,Technology,base SOC rule,FALSE,NA
+15-1242,Database Administrators,Technology,Technology,base SOC rule,FALSE,NA
+15-1243,Database Architects,Technology,Technology,base SOC rule,FALSE,NA
+15-1244,Network and Computer Systems Administrators,Technology,Technology,base SOC rule,FALSE,NA
+15-1251,Computer Programmers,Technology,Technology,base SOC rule,FALSE,NA
+15-1252,Software Developers,Technology,Technology,base SOC rule,FALSE,NA
+15-1253,Software Quality Assurance Analysts and Testers,Technology,Technology,base SOC rule,FALSE,NA
+15-1254,Web Developers,Technology,Technology,base SOC rule,FALSE,NA
+15-1255,Web and Digital Interface Designers,Technology,Technology,base SOC rule,FALSE,NA
+15-1299,"Computer Occupations, All Other",Technology,Technology,base SOC rule,FALSE,NA
+15-2011,Actuaries,Finance,Unmapped,included by user (edge case),TRUE,NOT in base rule (Unmapped). Proposed: Technology (data science/math/stat; analytic but not strictly computer occupations). Includes actuaries (finance-adjacent) and mathematicians.
+15-2021,Mathematicians,Technology,Unmapped,included by user (edge case),TRUE,NOT in base rule (Unmapped). Proposed: Technology (data science/math/stat; analytic but not strictly computer occupations). Includes actuaries (finance-adjacent) and mathematicians.
+15-2031,Operations Research Analysts,Technology,Unmapped,included by user (edge case),TRUE,NOT in base rule (Unmapped). Proposed: Technology (data science/math/stat; analytic but not strictly computer occupations). Includes actuaries (finance-adjacent) and mathematicians.
+15-2041,Statisticians,Technology,Unmapped,included by user (edge case),TRUE,NOT in base rule (Unmapped). Proposed: Technology (data science/math/stat; analytic but not strictly computer occupations). Includes actuaries (finance-adjacent) and mathematicians.
+15-2051,Data Scientists,Technology,Unmapped,included by user (edge case),TRUE,NOT in base rule (Unmapped). Proposed: Technology (data science/math/stat; analytic but not strictly computer occupations). Includes actuaries (finance-adjacent) and mathematicians.
+15-2099,"Mathematical Science Occupations, All Other",Technology,Unmapped,included by user (edge case),TRUE,NOT in base rule (Unmapped). Proposed: Technology (data science/math/stat; analytic but not strictly computer occupations). Includes actuaries (finance-adjacent) and mathematicians.
+17-2011,Aerospace Engineers,Engineering,Engineering,base SOC rule,FALSE,NA
+17-2021,Agricultural Engineers,Engineering,Engineering,base SOC rule,FALSE,NA
+17-2031,Bioengineers and Biomedical Engineers,Engineering,Engineering,base SOC rule,FALSE,NA
+17-2041,Chemical Engineers,Engineering,Engineering,base SOC rule,FALSE,NA
+17-2051,Civil Engineers,Engineering,Engineering,base SOC rule,FALSE,NA
+17-2061,Computer Hardware Engineers,Engineering,Engineering,base SOC rule,FALSE,NA
+17-2071,Electrical Engineers,Engineering,Engineering,base SOC rule,FALSE,NA
+17-2072,"Electronics Engineers, Except Computer",Engineering,Engineering,base SOC rule,FALSE,NA
+17-2081,Environmental Engineers,Engineering,Engineering,base SOC rule,FALSE,NA
+17-2111,"Health and Safety Engineers, Except Mining Safety Engineers and Inspectors",Engineering,Engineering,base SOC rule,FALSE,NA
+17-2112,Industrial Engineers,Engineering,Engineering,base SOC rule,FALSE,NA
+17-2121,Marine Engineers and Naval Architects,Engineering,Engineering,base SOC rule,FALSE,NA
+17-2131,Materials Engineers,Engineering,Engineering,base SOC rule,FALSE,NA
+17-2141,Mechanical Engineers,Engineering,Engineering,base SOC rule,FALSE,NA
+17-2151,"Mining and Geological Engineers, Including Mining Safety Engineers",Engineering,Engineering,base SOC rule,FALSE,NA
+17-2161,Nuclear Engineers,Engineering,Engineering,base SOC rule,FALSE,NA
+17-2171,Petroleum Engineers,Engineering,Engineering,base SOC rule,FALSE,NA
+17-2199,"Engineers, All Other",Engineering,Engineering,base SOC rule,FALSE,NA
+17-3011,Architectural and Civil Drafters,Excluded,Unmapped,excluded by user,TRUE,NOT in base rule (Unmapped). Proposed: Engineering (drafters and engineering technicians; no engineering degree typically required).
+17-3012,Electrical and Electronics Drafters,Excluded,Unmapped,excluded by user,TRUE,NOT in base rule (Unmapped). Proposed: Engineering (drafters and engineering technicians; no engineering degree typically required).
+17-3013,Mechanical Drafters,Excluded,Unmapped,excluded by user,TRUE,NOT in base rule (Unmapped). Proposed: Engineering (drafters and engineering technicians; no engineering degree typically required).
+17-3019,"Drafters, All Other",Excluded,Unmapped,excluded by user,TRUE,NOT in base rule (Unmapped). Proposed: Engineering (drafters and engineering technicians; no engineering degree typically required).
+17-3021,Aerospace Engineering and Operations Technologists and Technicians,Excluded,Unmapped,excluded by user,TRUE,NOT in base rule (Unmapped). Proposed: Engineering (drafters and engineering technicians; no engineering degree typically required).
+17-3022,Civil Engineering Technologists and Technicians,Excluded,Unmapped,excluded by user,TRUE,NOT in base rule (Unmapped). Proposed: Engineering (drafters and engineering technicians; no engineering degree typically required).
+17-3023,Electrical and Electronic Engineering Technologists and Technicians,Excluded,Unmapped,excluded by user,TRUE,NOT in base rule (Unmapped). Proposed: Engineering (drafters and engineering technicians; no engineering degree typically required).
+17-3024,Electro-Mechanical and Mechatronics Technologists and Technicians,Excluded,Unmapped,excluded by user,TRUE,NOT in base rule (Unmapped). Proposed: Engineering (drafters and engineering technicians; no engineering degree typically required).
+17-3025,Environmental Engineering Technologists and Technicians,Excluded,Unmapped,excluded by user,TRUE,NOT in base rule (Unmapped). Proposed: Engineering (drafters and engineering technicians; no engineering degree typically required).
+17-3026,Industrial Engineering Technologists and Technicians,Excluded,Unmapped,excluded by user,TRUE,NOT in base rule (Unmapped). Proposed: Engineering (drafters and engineering technicians; no engineering degree typically required).
+17-3027,Mechanical Engineering Technologists and Technicians,Excluded,Unmapped,excluded by user,TRUE,NOT in base rule (Unmapped). Proposed: Engineering (drafters and engineering technicians; no engineering degree typically required).
+17-3028,Calibration Technologists and Technicians,Excluded,Unmapped,excluded by user,TRUE,NOT in base rule (Unmapped). Proposed: Engineering (drafters and engineering technicians; no engineering degree typically required).
+17-3029,"Engineering Technologists and Technicians, Except Drafters, All Other",Excluded,Unmapped,excluded by user,TRUE,NOT in base rule (Unmapped). Proposed: Engineering (drafters and engineering technicians; no engineering degree typically required).
+17-3031,Surveying and Mapping Technicians,Excluded,Unmapped,excluded by user,TRUE,NOT in base rule (Unmapped). Proposed: Engineering (drafters and engineering technicians; no engineering degree typically required).
+25-1011,"Business Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1021,"Computer Science Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1022,"Mathematical Science Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1031,"Architecture Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1032,"Engineering Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1041,"Agricultural Sciences Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1042,"Biological Science Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1043,"Forestry and Conservation Science Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1051,"Atmospheric, Earth, Marine, and Space Sciences Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1052,"Chemistry Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1053,"Environmental Science Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1054,"Physics Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1061,"Anthropology and Archeology Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1062,"Area, Ethnic, and Cultural Studies Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1063,"Economics Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1064,"Geography Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1065,"Political Science Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1066,"Psychology Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1067,"Sociology Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1069,"Social Sciences Teachers, Postsecondary, All Other",Education,Education,base SOC rule,FALSE,NA
+25-1071,"Health Specialties Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1072,"Nursing Instructors and Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1081,"Education Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1082,"Library Science Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1111,"Criminal Justice and Law Enforcement Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1112,"Law Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1113,"Social Work Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1121,"Art, Drama, and Music Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1122,"Communications Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1123,"English Language and Literature Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1124,"Foreign Language and Literature Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1125,"History Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1126,"Philosophy and Religion Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1192,"Family and Consumer Sciences Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1193,"Recreation and Fitness Studies Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1194,"Career/Technical Education Teachers, Postsecondary",Education,Education,base SOC rule,FALSE,NA
+25-1199,"Postsecondary Teachers, All Other",Education,Education,base SOC rule,FALSE,NA
+25-2011,"Preschool Teachers, Except Special Education",Education,Education,base SOC rule,FALSE,NA
+25-2012,"Kindergarten Teachers, Except Special Education",Education,Education,base SOC rule,FALSE,NA
+25-2021,"Elementary School Teachers, Except Special Education",Education,Education,base SOC rule,FALSE,NA
+25-2022,"Middle School Teachers, Except Special and Career/Technical Education",Education,Education,base SOC rule,FALSE,NA
+25-2023,"Career/Technical Education Teachers, Middle School",Education,Education,base SOC rule,FALSE,NA
+25-2031,"Secondary School Teachers, Except Special and Career/Technical Education",Education,Education,base SOC rule,FALSE,NA
+25-2032,"Career/Technical Education Teachers, Secondary School",Education,Education,base SOC rule,FALSE,NA
+25-2051,"Special Education Teachers, Preschool",Education,Education,base SOC rule,FALSE,NA
+25-2052,"Special Education Teachers, Kindergarten and Elementary School",Education,Education,base SOC rule,FALSE,NA
+25-2057,"Special Education Teachers, Middle School",Education,Education,base SOC rule,FALSE,NA
+25-2058,"Special Education Teachers, Secondary School",Education,Education,base SOC rule,FALSE,NA
+25-2059,"Special Education Teachers, All Other",Education,Education,base SOC rule,FALSE,NA
+25-3011,"Adult Basic Education, Adult Secondary Education, and English as a Second Language Instructors",Excluded,Education,excluded by user,TRUE,"IN base rule (Education). Flag: other teachers/instructors (adult ed, self-enrichment, substitutes, tutors)."
+25-3021,Self-Enrichment Teachers,Excluded,Education,excluded by user,TRUE,"IN base rule (Education). Flag: other teachers/instructors (adult ed, self-enrichment, substitutes, tutors)."
+25-3031,"Substitute Teachers, Short-Term",Excluded,Education,excluded by user,TRUE,"IN base rule (Education). Flag: other teachers/instructors (adult ed, self-enrichment, substitutes, tutors)."
+25-3041,Tutors,Excluded,Education,excluded by user,TRUE,"IN base rule (Education). Flag: other teachers/instructors (adult ed, self-enrichment, substitutes, tutors)."
+25-3099,"Teachers and Instructors, All Other",Excluded,Education,excluded by user,TRUE,"IN base rule (Education). Flag: other teachers/instructors (adult ed, self-enrichment, substitutes, tutors)."
+25-4011,Archivists,Excluded,Education,excluded by user,TRUE,"IN base rule (Education). Flag: librarians, archivists, curators, museum technicians."
+25-4012,Curators,Excluded,Education,excluded by user,TRUE,"IN base rule (Education). Flag: librarians, archivists, curators, museum technicians."
+25-4013,Museum Technicians and Conservators,Excluded,Education,excluded by user,TRUE,"IN base rule (Education). Flag: librarians, archivists, curators, museum technicians."
+25-4022,Librarians and Media Collections Specialists,Excluded,Education,excluded by user,TRUE,"IN base rule (Education). Flag: librarians, archivists, curators, museum technicians."
+25-4031,Library Technicians,Excluded,Education,excluded by user,TRUE,"IN base rule (Education). Flag: librarians, archivists, curators, museum technicians."
+25-9021,Farm and Home Management Educators,Excluded,Education,excluded by user,TRUE,"IN base rule (Education). Flag: education support/other (instructional coordinators, teaching assistants)."
+25-9031,Instructional Coordinators,Excluded,Education,excluded by user,TRUE,"IN base rule (Education). Flag: education support/other (instructional coordinators, teaching assistants)."
+25-9044,"Teaching Assistants, Postsecondary",Excluded,Education,excluded by user,TRUE,"IN base rule (Education). Flag: education support/other (instructional coordinators, teaching assistants)."
+25-9045,"Teaching Assistants, Except Postsecondary",Excluded,Education,excluded by user,TRUE,"IN base rule (Education). Flag: education support/other (instructional coordinators, teaching assistants)."
+25-9099,"Educational Instruction and Library Workers, All Other",Excluded,Education,excluded by user,TRUE,"IN base rule (Education). Flag: education support/other (instructional coordinators, teaching assistants)."
+29-1011,Chiropractors,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1021,"Dentists, General",Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1022,Oral and Maxillofacial Surgeons,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1023,Orthodontists,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1029,"Dentists, All Other Specialists",Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1031,Dietitians and Nutritionists,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1041,Optometrists,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1051,Pharmacists,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1071,Physician Assistants,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1081,Podiatrists,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1122,Occupational Therapists,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1123,Physical Therapists,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1124,Radiation Therapists,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1125,Recreational Therapists,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1126,Respiratory Therapists,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1127,Speech-Language Pathologists,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1128,Exercise Physiologists,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1129,"Therapists, All Other",Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1131,Veterinarians,Excluded,Healthcare,excluded by user,TRUE,"IN base rule (Healthcare). Flag: veterinarians treat animals, not human healthcare."
+29-1141,Registered Nurses,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1151,Nurse Anesthetists,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1161,Nurse Midwives,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1171,Nurse Practitioners,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1181,Audiologists,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1211,Anesthesiologists,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1212,Cardiologists,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1213,Dermatologists,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1214,Emergency Medicine Physicians,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1215,Family Medicine Physicians,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1216,General Internal Medicine Physicians,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1217,Neurologists,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1218,Obstetricians and Gynecologists,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1221,"Pediatricians, General",Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1222,"Physicians, Pathologists",Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1223,Psychiatrists,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1224,Radiologists,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1229,"Physicians, All Other",Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1241,"Ophthalmologists, Except Pediatric",Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1242,"Orthopedic Surgeons, Except Pediatric",Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1243,Pediatric Surgeons,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1249,"Surgeons, All Other",Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1291,Acupuncturists,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1292,Dental Hygienists,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-1299,"Healthcare Diagnosing or Treating Practitioners, All Other",Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-2010,Clinical Laboratory Technologists and Technicians,Excluded,Healthcare,excluded by user,TRUE,IN base rule (Healthcare). Flag: health technologists/technicians (sub-baccalaureate roles; includes vet technologists 29-2056).
+29-2031,Cardiovascular Technologists and Technicians,Excluded,Healthcare,excluded by user,TRUE,IN base rule (Healthcare). Flag: health technologists/technicians (sub-baccalaureate roles; includes vet technologists 29-2056).
+29-2032,Diagnostic Medical Sonographers,Excluded,Healthcare,excluded by user,TRUE,IN base rule (Healthcare). Flag: health technologists/technicians (sub-baccalaureate roles; includes vet technologists 29-2056).
+29-2033,Nuclear Medicine Technologists,Excluded,Healthcare,excluded by user,TRUE,IN base rule (Healthcare). Flag: health technologists/technicians (sub-baccalaureate roles; includes vet technologists 29-2056).
+29-2034,Radiologic Technologists and Technicians,Excluded,Healthcare,excluded by user,TRUE,IN base rule (Healthcare). Flag: health technologists/technicians (sub-baccalaureate roles; includes vet technologists 29-2056).
+29-2035,Magnetic Resonance Imaging Technologists,Excluded,Healthcare,excluded by user,TRUE,IN base rule (Healthcare). Flag: health technologists/technicians (sub-baccalaureate roles; includes vet technologists 29-2056).
+29-2036,Medical Dosimetrists,Excluded,Healthcare,excluded by user,TRUE,IN base rule (Healthcare). Flag: health technologists/technicians (sub-baccalaureate roles; includes vet technologists 29-2056).
+29-2042,Emergency Medical Technicians,Excluded,Healthcare,excluded by user,TRUE,IN base rule (Healthcare). Flag: health technologists/technicians (sub-baccalaureate roles; includes vet technologists 29-2056).
+29-2043,Paramedics,Excluded,Healthcare,excluded by user,TRUE,IN base rule (Healthcare). Flag: health technologists/technicians (sub-baccalaureate roles; includes vet technologists 29-2056).
+29-2051,Dietetic Technicians,Excluded,Healthcare,excluded by user,TRUE,IN base rule (Healthcare). Flag: health technologists/technicians (sub-baccalaureate roles; includes vet technologists 29-2056).
+29-2052,Pharmacy Technicians,Excluded,Healthcare,excluded by user,TRUE,IN base rule (Healthcare). Flag: health technologists/technicians (sub-baccalaureate roles; includes vet technologists 29-2056).
+29-2053,Psychiatric Technicians,Excluded,Healthcare,excluded by user,TRUE,IN base rule (Healthcare). Flag: health technologists/technicians (sub-baccalaureate roles; includes vet technologists 29-2056).
+29-2055,Surgical Technologists,Excluded,Healthcare,excluded by user,TRUE,IN base rule (Healthcare). Flag: health technologists/technicians (sub-baccalaureate roles; includes vet technologists 29-2056).
+29-2056,Veterinary Technologists and Technicians,Excluded,Healthcare,excluded by user,TRUE,IN base rule (Healthcare). Flag: health technologists/technicians (sub-baccalaureate roles; includes vet technologists 29-2056).
+29-2057,Ophthalmic Medical Technicians,Excluded,Healthcare,excluded by user,TRUE,IN base rule (Healthcare). Flag: health technologists/technicians (sub-baccalaureate roles; includes vet technologists 29-2056).
+29-2061,Licensed Practical and Licensed Vocational Nurses,Excluded,Healthcare,excluded by user,TRUE,IN base rule (Healthcare). Flag: health technologists/technicians (sub-baccalaureate roles; includes vet technologists 29-2056).
+29-2072,Medical Records Specialists,Excluded,Healthcare,excluded by user,TRUE,IN base rule (Healthcare). Flag: health technologists/technicians (sub-baccalaureate roles; includes vet technologists 29-2056).
+29-2081,"Opticians, Dispensing",Excluded,Healthcare,excluded by user,TRUE,IN base rule (Healthcare). Flag: health technologists/technicians (sub-baccalaureate roles; includes vet technologists 29-2056).
+29-2091,Orthotists and Prosthetists,Excluded,Healthcare,excluded by user,TRUE,IN base rule (Healthcare). Flag: health technologists/technicians (sub-baccalaureate roles; includes vet technologists 29-2056).
+29-2092,Hearing Aid Specialists,Excluded,Healthcare,excluded by user,TRUE,IN base rule (Healthcare). Flag: health technologists/technicians (sub-baccalaureate roles; includes vet technologists 29-2056).
+29-2099,"Health Technologists and Technicians, All Other",Excluded,Healthcare,excluded by user,TRUE,IN base rule (Healthcare). Flag: health technologists/technicians (sub-baccalaureate roles; includes vet technologists 29-2056).
+29-9021,Health Information Technologists and Medical Registrars,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-9091,Athletic Trainers,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-9092,Genetic Counselors,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-9093,Surgical Assistants,Healthcare,Healthcare,base SOC rule,FALSE,NA
+29-9099,"Healthcare Practitioners and Technical Workers, All Other",Healthcare,Healthcare,base SOC rule,FALSE,NA
+31-1120,Home Health and Personal Care Aides,Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Healthcare (healthcare support: aides, assistants, phlebotomists; not 'practitioners and technical')."
+31-1131,Nursing Assistants,Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Healthcare (healthcare support: aides, assistants, phlebotomists; not 'practitioners and technical')."
+31-1132,Orderlies,Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Healthcare (healthcare support: aides, assistants, phlebotomists; not 'practitioners and technical')."
+31-1133,Psychiatric Aides,Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Healthcare (healthcare support: aides, assistants, phlebotomists; not 'practitioners and technical')."
+31-2011,Occupational Therapy Assistants,Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Healthcare (healthcare support: aides, assistants, phlebotomists; not 'practitioners and technical')."
+31-2012,Occupational Therapy Aides,Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Healthcare (healthcare support: aides, assistants, phlebotomists; not 'practitioners and technical')."
+31-2021,Physical Therapist Assistants,Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Healthcare (healthcare support: aides, assistants, phlebotomists; not 'practitioners and technical')."
+31-2022,Physical Therapist Aides,Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Healthcare (healthcare support: aides, assistants, phlebotomists; not 'practitioners and technical')."
+31-9011,Massage Therapists,Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Healthcare (healthcare support: aides, assistants, phlebotomists; not 'practitioners and technical')."
+31-9091,Dental Assistants,Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Healthcare (healthcare support: aides, assistants, phlebotomists; not 'practitioners and technical')."
+31-9092,Medical Assistants,Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Healthcare (healthcare support: aides, assistants, phlebotomists; not 'practitioners and technical')."
+31-9093,Medical Equipment Preparers,Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Healthcare (healthcare support: aides, assistants, phlebotomists; not 'practitioners and technical')."
+31-9094,Medical Transcriptionists,Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Healthcare (healthcare support: aides, assistants, phlebotomists; not 'practitioners and technical')."
+31-9095,Pharmacy Aides,Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Healthcare (healthcare support: aides, assistants, phlebotomists; not 'practitioners and technical')."
+31-9096,Veterinary Assistants and Laboratory Animal Caretakers,Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Healthcare (healthcare support: aides, assistants, phlebotomists; not 'practitioners and technical')."
+31-9097,Phlebotomists,Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Healthcare (healthcare support: aides, assistants, phlebotomists; not 'practitioners and technical')."
+31-9099,"Healthcare Support Workers, All Other",Excluded,Unmapped,excluded by user,TRUE,"NOT in base rule (Unmapped). Proposed: Healthcare (healthcare support: aides, assistants, phlebotomists; not 'practitioners and technical')."

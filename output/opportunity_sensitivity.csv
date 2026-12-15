@@ -1,0 +1,9 @@
+scheme,scaling_method,weight_salary,weight_jobs,weight_lq,spearman_rho,pearson_r,top10_overlap_count,top10_overlap_pct,top25_overlap_count,top25_overlap_pct
+Baseline (Equal Weights Z-Score),Z-Score Standardized,0.3333333333333333,0.3333333333333333,0.3333333333333333,1,1,10,100%,25,100%
+Salary-Heavy Z-Score (50/25/25),Z-Score Standardized,0.5,0.25,0.25,0.9421,0.9664,8,80%,21,84%
+Jobs-Heavy Z-Score (25/50/25),Z-Score Standardized,0.25,0.5,0.25,0.9456,0.9559,8,80%,20,80%
+LQ-Heavy Z-Score (25/25/50),Z-Score Standardized,0.25,0.25,0.5,0.9844,0.9694,8,80%,19,76%
+Min-Max Equal Weights (33/33/33),Min-Max (0 to 1),0.3333333333333333,0.3333333333333333,0.3333333333333333,0.9912,0.9836,8,80%,22,88%
+Min-Max Salary-Heavy (50/25/25),Min-Max (0 to 1),0.5,0.25,0.25,0.9165,0.9359,7,70%,20,80%
+Min-Max Jobs-Heavy (25/50/25),Min-Max (0 to 1),0.25,0.5,0.25,0.9194,0.9182,8,80%,18,72%
+Min-Max LQ-Heavy (25/25/50),Min-Max (0 to 1),0.25,0.25,0.5,0.9995,0.9994,10,100%,25,100%

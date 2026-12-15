@@ -1,0 +1,209 @@
+---
+title: "College Majors, Salary Outcomes, and State-Level Career Opportunities"
+subtitle: "DATA 606 Final Project"
+author: "Lionel Desroses"
+format:
+  pptx:
+    slide-level: 2
+  revealjs:
+    theme: simple
+    slide-number: true
+    incremental: false
+    width: 1280
+    height: 720
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r setup}
+library(readr)
+library(dplyr)
+library(knitr)
+
+fmt_curr <- function(x) paste0("$", formatC(round(x), format = "d", big.mark = ","))
+fmt_num  <- function(x, d = 2) formatC(x, format = "f", digits = d)
+
+p_data    <- read_csv("project_data.csv", show_col_types = FALSE)
+m_clean   <- read_csv("majors_clean.csv", show_col_types = FALSE)
+m_summary <- read_csv("major_summary.csv", show_col_types = FALSE)
+occ_map   <- read_csv("occupation_mapping.csv", show_col_types = FALSE)
+eda_field <- read_csv("output/eda_summary_by_field.csv", show_col_types = FALSE)
+anova_res <- read_csv("output/anova_summary.csv", show_col_types = FALSE)
+reg_coefs <- read_csv("output/regression_coefficients.csv", show_col_types = FALSE)
+reg_fit   <- read_csv("output/regression_fit.csv", show_col_types = FALSE)
+reg_fe    <- read_csv("output/regression_state_fixed_effects.csv", show_col_types = FALSE)
+nat_tests <- read_csv("output/national_major_tests.csv", show_col_types = FALSE)
+top10_df  <- read_csv("output/top10_overall.csv", show_col_types = FALSE)
+state_opp <- read_csv("output/state_opportunity_summary.csv", show_col_types = FALSE)
+sens_df   <- read_csv("output/opportunity_sensitivity.csv", show_col_types = FALSE)
+
+n_obs      <- nrow(p_data)
+n_states   <- n_distinct(p_data$state)
+n_fields   <- n_distinct(p_data$career_field)
+n_majors   <- nrow(m_clean)
+n_occ      <- nrow(filter(occ_map, career_field != "Excluded"))
+
+sal <- function(f) filter(eda_field, career_field == f, variable == "avg_salary")$mean
+nat <- function(f, col) m_summary[[col]][m_summary$career_field == f]
+
+aov_row   <- filter(anova_res, term == "career_field")
+m1        <- filter(reg_fit, model == "Model 1 (untransformed)")
+m1_coef   <- filter(reg_coefs, model == "Model 1 (untransformed)")
+coef_of   <- function(t) m1_coef$estimate[m1_coef$term == t]
+earn_f    <- filter(nat_tests, outcome == "median_earnings", test == "One-way ANOVA")
+unemp_f   <- filter(nat_tests, outcome == "unemployment_rate", test == "One-way ANOVA")
+unemp_kw  <- filter(nat_tests, outcome == "unemployment_rate", test == "Kruskal-Wallis")
+```
+
+## Why this question matters
+
+::: {.incremental}
+- Students choose a **major** and a **place to work**; both are associated with pay.
+- This project asks two connected questions:
+  - How do majors relate to national **earnings and unemployment**?
+  - Which **states** show favorable pay and job concentration within five career fields?
+- Five fields: **Technology, Engineering, Healthcare, Finance, Education**
+- Descriptive and observational. It shows associations, not guaranteed outcomes.
+:::
+
+::: notes
+I started from a simple student's decision: which major to pick and where to work afterwards. I split the work into two levels. The national level uses college majors, and the state level uses occupation data. I kept those two separate on purpose. I also want to say up front that this is observational, so I describe associations and I don't promise outcomes for any individual.
+:::
+
+## Data and methods
+
+- Occupations mapped to fields by **SOC code**, with the occupation list reviewed
+- State × field rows: employment **summed**, wage and location quotient **employment-weighted**
+- Result: **`r n_obs` state-by-field rows** (`r n_states` × `r n_fields`)
+
+| Source | What it gives | Size used |
+|---|---|---|
+| BLS OEWS, May 2025 | State occupational employment, wages, location quotient | `r n_states` areas, `r n_occ` occupations |
+| ACS / FiveThirtyEight majors | National earnings and unemployment by major | `r n_majors` majors in 5 fields |
+
+::: notes
+There are two sources. The Bureau of Labor Statistics gives me occupation data by state, and the American Community Survey file from FiveThirtyEight gives national results by major. My first draft matched occupations by keywords, and that caught things like data entry clerks and medical secretaries. So I switched to SOC codes and reviewed the list of occupations in each field. After aggregating, the dataset has `r n_obs` rows, which is 51 areas times 5 fields.
+:::
+
+## Variables
+
+National rates are the same in every state, so they are **never treated as state observations**.
+
+| Level | Variable | Meaning |
+|---|---|---|
+| State × field (N = `r n_obs`) | `avg_salary` | Employment-weighted median annual wage |
+| | `jobs_per_1000` | Jobs per 1,000 in the state, summed over the field's occupations |
+| | `location_quotient` | Concentration relative to the national average |
+| National major (N = `r n_majors`) | `median earnings` | National median earnings for the major |
+| | `unemployment rate` | National unemployment rate for the major |
+
+::: notes
+These are the variables I use. At the state level the outcome is the average median wage, and the two other measures describe how many jobs there are and how concentrated they are. At the national level I have earnings and unemployment for each major. The unemployment rate for a major is the same in every state, so using it as a state variable would just repeat one number 51 times. That is why it is analyzed separately.
+:::
+
+## Salary by career field
+
+Mean state salary: Healthcare `r fmt_curr(sal("Healthcare"))`, Engineering `r fmt_curr(sal("Engineering"))`, Education `r fmt_curr(sal("Education"))`.
+
+![](figures/fig2_salary_boxplot_by_field.png){fig-alt="Boxplots of state average salary by career field"}
+
+::: notes
+Each box is the 51 state values for one field. Healthcare and Engineering have the highest averages, at about `r fmt_curr(sal("Healthcare"))` and `r fmt_curr(sal("Engineering"))`, and Education is lowest at about `r fmt_curr(sal("Education"))`. One caution on Healthcare: BLS hides the exact wage for the very highest paid doctors, so I left those out, and Healthcare may be a bit understated.
+:::
+
+## National earnings vs. unemployment
+
+National, major-level data (not state data). Earnings differ by field (F = `r fmt_num(earn_f$statistic)`, p < 0.001). Unemployment differs little (ANOVA p = `r fmt_num(unemp_f$p_value, 3)`).
+
+![](figures/fig3_national_major_earnings_vs_unemployment.png){fig-alt="Scatterplot of national major median earnings versus unemployment rate"}
+
+::: notes
+This chart is national and each point is a major. Earnings clearly differ by field. Unemployment looks much more similar across fields, with an ANOVA p-value of about `r fmt_num(unemp_f$p_value, 3)`. I should be honest that the Kruskal-Wallis test gives p of about `r fmt_num(unemp_kw$p_value, 3)`, so the evidence on unemployment is weak and not consistent across tests. The link between earnings and unemployment across majors is weak.
+:::
+
+## ANOVA: salary differs by field
+
+- State average salary by field: **F(`r aov_row$df`, `r filter(anova_res, term == "Residuals")$df`) = `r fmt_num(aov_row$statistic)`**, p < 0.001, η² = `r fmt_num(aov_row$eta_sq, 3)`
+- Tukey: 8 of 10 pairs differ; **Engineering vs. Technology** and **Finance vs. Technology** do not
+- Assumptions:
+  - Equal variances: Levene p = 0.232
+  - Residuals are **not** normal (Shapiro-Wilk p < 0.001)
+  - Welch ANOVA and Kruskal-Wallis reach the same conclusion
+- Limitation: each state appears 5 times, so rows are not fully independent
+
+::: notes
+The null hypothesis is that average salary is the same in all five fields. I reject it, and career field accounts for about `r fmt_num(aov_row$eta_sq * 100, 0)` percent of the variation. I checked the assumptions. The variances look similar, but the residuals are not normal, so I also ran Welch ANOVA and Kruskal-Wallis, and both agree. The Tukey comparisons show most pairs differ, but Engineering and Technology are not clearly different, and neither are Finance and Technology. A limitation is that each state contributes five rows, so I also checked a model with state fixed effects.
+:::
+
+## Regression: what goes with salary
+
+Reference field: Education. Adjusted R² = `r fmt_num(m1$adj.r.squared, 3)`. Location quotient is skewed, so I tested a log version. It added under 0.01 of R², so I kept the simpler model.
+
+```{r reg-table}
+tab <- m1_coef |>
+  filter(term != "(Intercept)") |>
+  transmute(
+    Term = gsub("career_field", "Field: ", term),
+    Estimate = fmt_curr(estimate),
+    `95% CI` = paste0(fmt_curr(conf.low), " to ", fmt_curr(conf.high))
+  )
+kable(tab)
+```
+
+::: notes
+This model predicts average salary from field, jobs per 1,000 and location quotient, with Education as the comparison group. Every field is associated with higher pay than Education, by roughly `r fmt_curr(coef_of("career_fieldFinance"))` for Finance up to `r fmt_curr(coef_of("career_fieldEngineering"))` for Engineering. Each extra job per 1,000 goes with about `r fmt_curr(coef_of("jobs_per_1000"))` more, and each unit of location quotient with about `r fmt_curr(coef_of("location_quotient"))` more. The adjusted R squared is `r fmt_num(m1$adj.r.squared, 3)`. With state fixed effects the jobs-per-1,000 effect gets smaller, about `r fmt_curr(reg_fe$estimate[reg_fe$term == "jobs_per_1000"])`, so I treat that size as less certain. These are associations, not causes.
+:::
+
+## Opportunity score
+
+$$\text{Score} = z(\text{salary}) + z(\text{jobs per 1,000}) + z(\text{location quotient})$$
+
+- Equal weights, standardized across all `r n_obs` rows
+- **Unemployment is not in the score.** It is national and identical across states within a field.
+- Employment counts are **not vacancies**
+
+![](figures/fig9_top10_opportunity.png){fig-alt="Top 10 state and career field combinations by opportunity score"}
+
+::: notes
+To compare states I built a simple, transparent score. I standardize each of the three measures and add them with equal weights. My original draft subtracted unemployment, but that rate is the same for every state within a field, so it could not tell states apart and I removed it. This chart shows the top ten combinations. The top three are `r top10_df$state[1]` `r top10_df$career_field[1]`, `r top10_df$state[2]` `r top10_df$career_field[2]` and `r top10_df$state[3]` `r top10_df$career_field[3]`. Remember that these are counts of filled jobs, not job openings.
+:::
+
+## Where the opportunities are
+
+Strongest states overall (mean score): `r paste(state_opp$state[1:5], collapse = ", ")`.
+
+![](figures/fig10_opportunity_heatmap.png){fig-alt="Heatmap of opportunity score by state and career field"}
+
+::: notes
+The heatmap shows all 51 states and the five fields. Averaging across fields, the strongest states are `r paste(state_opp$state[1:5], collapse = ", ")`. I want to flag that the sensitivity check is mixed. The rankings correlate strongly across alternative weightings, with Spearman values from `r fmt_num(min(sens_df$spearman_rho), 3)` upward. But the exact top ten changes: between `r min(sens_df$top10_overlap_count)` and 10 of the baseline top ten stay in. So I treat the top combinations as a shortlist, not a precise ranking.
+:::
+
+## Limitations
+
+- Employment counts are **not job openings**
+- Scores are **relative** to these 51 areas and 5 fields
+- **Cost of living** is not included
+- Healthcare top-coded wages (92 occupation values in 37 states) are excluded, so Healthcare pay may be **understated**
+- Suppressed employment gives **lower bounds**
+- Business → Finance mapping is **broad**
+- Rows within a state are **not independent**
+- Observational data: **no causal claims**
+
+::: notes
+Here are the main limits. The data show employment, not openings. The scores only compare the places and fields in my sample. I did not adjust for cost of living, which matters a lot for places like DC and New York. Some top Healthcare wages are hidden by BLS, and some employment counts are suppressed, so those numbers are lower bounds. The Business majors group is broader than finance. And since states appear five times, I checked with fixed effects. Finally, this is observational, so nothing here shows that a major or a state causes better pay.
+:::
+
+## Conclusion
+
+1. **Earnings differ by field**, nationally and by state. Engineering and Healthcare are highest in state salary; Education is lowest.
+2. **National unemployment barely separates fields**, and the evidence is weak.
+3. **Job density and concentration** are associated with higher state salaries after accounting for field.
+4. **Strong places** include `r paste(state_opp$state[1:3], collapse = ", ")`, and the best-scoring combinations are a **shortlist**, not a precise ranking.
+
+Thank you. Questions?
+
+::: notes
+To wrap up: pay differs a lot by field, both nationally and across states. Unemployment among majors is similar across fields, with weak evidence of differences. Job density and concentration go along with higher pay even after accounting for field. And a few places like `r paste(state_opp$state[1:3], collapse = ", ")` stand out, but I treat the top combinations as a shortlist because the exact order changes with the weights. Thank you, and I'm happy to take questions.
+:::
