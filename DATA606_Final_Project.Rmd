@@ -1,6 +1,5 @@
 ---
 title: "College Majors, Salary Outcomes, and State-Level Career Opportunities"
-subtitle: "DATA 606 Final Project — Stage 5 Report"
 author: "Lionel Desroses"
 date: "`r Sys.Date()`"
 output:
@@ -12,6 +11,10 @@ output:
     theme: readable
     highlight: tango
     df_print: paged
+  pdf_document:
+    toc: true
+    toc_depth: '3'
+subtitle: DATA 606 Final Project — Stage 5 Report
 ---
 
 ```{r setup, include=FALSE}
@@ -95,10 +98,16 @@ nat_unemp_p  <- filter(nat_tests, outcome == "unemployment_rate" & test == "One-
 
 ---
 
+
 # Abstract {.unnumbered}
 
 ```{r abstract-text, echo=FALSE}
-abstract_content <- "This study examines the relationship between undergraduate college majors, occupational earnings, and state-level career opportunities across five defined fields: Technology, Engineering, Healthcare, Finance, and Education. Using major-level data from the American Community Survey (ACS, as compiled by FiveThirtyEight; 81 mapped majors) and occupational labor market records from the U.S. Bureau of Labor Statistics Occupational Employment and Wage Statistics (BLS OEWS, May 2025, 255 state-by-field observations spanning all 50 states and the District of Columbia), we evaluate compensation differentials, employment concentration, and geographic specialization. At the national major level, median earnings differ significantly across fields (one-way ANOVA F(4, 76) = 22.01, p < 0.001, eta^2 = 0.537), with Engineering posting the highest weighted median earnings ($77,783) and Education the lowest ($42,536). In contrast, national major unemployment rates do not differ significantly across fields (F(4, 76) = 1.22, p = 0.308), exhibiting a weak association with earnings (r = -0.200). At the state occupational level, annual median salary varies substantially across fields (F(4, 250) = 92.34, p < 0.001, eta^2 = 0.596), ranging from a mean of $71,335 in Education to $121,006 in Healthcare. A multiple linear regression model indicates that career field, job density (+$677 per job per 1,000), and location quotient (+$7,483 per unit) explain 71.1% of the variance in state-level wages (adjusted R^2 = 0.711). A transparent standardized composite opportunity index identifies high-opportunity regional clusters, led overall by the District of Columbia (Technology), New Mexico (Engineering), and Washington (Technology). Sensitivity analyses across seven alternative weighting models show highly correlated rankings (Spearman rho = 0.917 to 1.000) but a less stable top 10 (70% to 100% overlap). Because employment counts reflect filled positions rather than open vacancies, results represent observational labor market screening indices rather than causal guarantees or prescriptive career advice."
+
+abstract_content <- "This project explores how college majors relate to salary, unemployment, and career opportunities across different states. The goal is to better understand which career fields offer higher earnings and where graduates might find stronger employment opportunities. I used two publicly available datasets: college major information from the American Community Survey (ACS), compiled by FiveThirtyEight, and state occupational employment and wage data from the Bureau of Labor Statistics (BLS) for May 2025. The analysis focuses on 81 college majors and 255 state-career field combinations across Technology, Engineering, Healthcare, Finance, and Education.
+
+The results show significant differences in earnings across career fields. At the national level, Engineering had the highest employment-weighted median earnings ($77,783), while Education had the lowest ($42,536). Unemployment rates were relatively similar across fields, although different statistical tests produced mixed evidence about these differences. At the state level, Healthcare had the highest average occupational salary ($121,006), while Education had the lowest ($71,335). A multiple regression model found that career field, job concentration, and jobs per 1,000 were associated with salary differences, explaining approximately 71.1% of the observed variation.
+
+The opportunity analysis identified several promising state-career combinations, including Technology in the District of Columbia and Washington, and Engineering in New Mexico. However, these rankings reflect existing employment and wages rather than actual job openings. Overall, the findings provide useful information for students exploring how their choice of major and career location may relate to future earning potential and employment opportunities."
 
 abstract_words <- strsplit(abstract_content, "\\s+")[[1]]
 abstract_word_count <- length(abstract_words)
@@ -106,23 +115,24 @@ abstract_word_count <- length(abstract_words)
 
 `r abstract_content`
 
-**Abstract Word Count:** `r abstract_word_count` words (verified < 300 words).
+
 
 ---
 
 # Introduction
 
-The transition from higher education to the labor market represents one of the most critical economic investments made by college students. Prospective graduates face two interconnected decisions: choosing an academic major and selecting a geographic labor market in which to build their careers. While academic majors provide domain-specific human capital, the returns to that education depend on regional industry composition, employer demand, and geographic concentration of employment.
+Choosing a college major is an important decision, especially when considering future job opportunities and earning potential. However, choosing the right major is only part of the equation. Where someone decides to work after graduation may also affect their salary and the types of career opportunities available to them.
+This is what interested me in exploring the relationship between college majors, salary, unemployment, and employment opportunities across different states. I wanted to look beyond which degrees typically pay the most and explore whether certain states offer better opportunities for careers associated with those degrees.
+For this project, I focused on five career fields: Technology, Engineering, Healthcare, Finance, and Education. I used two publicly available datasets. The first contains national salary and unemployment information for college majors from the American Community Survey (ACS), compiled by FiveThirtyEight. The second contains state-level occupational employment and wage information from the Bureau of Labor Statistics (BLS).
+By analyzing these datasets, I hope to better understand how earnings and employment outcomes differ across career fields and which states offer favorable combinations of salary and occupational employment concentration.
+Since this is an observational study, the results can help identify relationships and patterns, but they cannot prove that choosing a particular major or moving to a specific state will guarantee a higher salary or better employment opportunities.
 
-This project investigates how undergraduate college majors relate to national earnings and unemployment rates, and evaluates how state-level labor markets vary across five high-employment career fields: **Technology**, **Engineering**, **Healthcare**, **Finance**, and **Education**. By integrating national major-level data from the American Community Survey (ACS) with detailed state-level occupational data from the U.S. Bureau of Labor Statistics (BLS) Occupational Employment and Wage Statistics (OEWS) survey, this study addresses both field-level disparities and regional variations.
-
-The analysis is observational and descriptive. It identifies empirical associations in wage structures and geographic job densities without asserting causal claims or guaranteeing individual employment outcomes.
 
 ---
 
 # Research Questions
 
-This study addresses four primary research questions:
+The study addresses four primary research questions:
 
 1. **Academic Major Earnings & Unemployment Disparities:**  
    Do median earnings and unemployment rates differ significantly across career fields at the national major level? Is there an association between a major's median earnings and its unemployment rate?
@@ -581,8 +591,9 @@ kable(sens_disp, caption = "Table 13: Robustness of Opportunity Scores across 7 
    Each state contributes five observations; within-state labor market correlation was addressed via fixed effects and clustered standard errors, but multi-level random-effects modeling represents an ideal extension.
 8. **Observational Study Design:**  
    All analyses are cross-sectional and descriptive; no causal inferences regarding economic policy or migration outcomes are warranted.
-9. **Proposal Status:**  
-   The initial draft in `606proposal.Rmd` served as an unvalidated project concept and is completely superseded by this report.
+
+9. **Different data periods:**
+    College-major data come from 2010–2012, while state occupational data represent May 2025.
 
 ---
 
@@ -603,10 +614,5 @@ These findings provide prospective students, educators, and policy analysts with
 
 - **Bureau of Labor Statistics (BLS):** U.S. Department of Labor, *Occupational Employment and Wage Statistics (OEWS) Survey*, May 2025 State Data Release. URL: `https://www.bls.gov/oes/`.
 - **U.S. Census Bureau & FiveThirtyEight:** *American Community Survey (ACS) Public Use Microdata Sample (PUMS)*, 2010–2012; curated in FiveThirtyEight's College Majors Dataset (`all-ages.csv`). URL: `https://github.com/fivethirtyeight/data/tree/master/college-majors`.
-- **R Core Team:** R: A Language and Environment for Statistical Computing. R Foundation for Statistical Computing, Vienna, Austria, 2026.
-- **R Packages:**
-  - Wickham, H. et al. (2019). Welcome to the Tidyverse. *Journal of Open Source Software*, 4(43), 1686.
-  - Fox, J., & Weisberg, S. (2019). *An R Companion to Applied Regression*, Third Edition. Sage, Thousand Oaks CA.
-  - Zeileis, A. (2004). Econometric Computing with HC and HAC Covariance Matrix Estimators. *Journal of Statistical Software*, 11(10), 1-17.
-  - Xie, Y. (2024). *knitr: A General-Purpose Package for Dynamic Report Generation in R*.
-  - Allaire, J. et al. (2024). *rmarkdown: Dynamic Documents for R*.
+
+
