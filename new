@@ -1,0 +1,198 @@
+Part II: Statistical Analysis
+a. Mean of x and y
+The mean represents the average value of each variable.
+
+datasets <- list(
+  data1 = data1,
+  data2 = data2,
+  data3 = data3
+)
+
+mean_results <- data.frame(
+  Dataset = names(datasets),
+  Mean_X = sapply(datasets, function(d) mean(d$x)),
+  Mean_Y = sapply(datasets, function(d) mean(d$y))
+)
+
+knitr::kable(
+  mean_results,
+  digits = 4,
+  caption = "Mean of X and Y for Each Dataset"
+)
+
+
+b. Median of x and y
+The median represents the middle value of each variable when observations are arranged in order.
+
+median_results <- data.frame(
+  Dataset = names(datasets),
+  Median_X = sapply(datasets, function(d) median(d$x)),
+  Median_Y = sapply(datasets, function(d) median(d$y))
+)
+
+knitr::kable(
+  median_results,
+  digits = 4,
+  caption = "Median of X and Y for Each Dataset"
+)
+
+
+c. Standard Deviation of x and y
+Standard deviation measures how spread out the observations are around their mean.
+
+sd_results <- data.frame(
+  Dataset = names(datasets),
+  SD_X = sapply(datasets, function(d) sd(d$x)),
+  SD_Y = sapply(datasets, function(d) sd(d$y))
+)
+
+knitr::kable(
+  sd_results,
+  digits = 4,
+  caption = "Standard Deviation of X and Y"
+)
+
+
+d. Correlation Between x and y
+The correlation coefficient measures the strength and direction of the linear relationship between two variables.
+cor_results <- data.frame(
+  Dataset = names(datasets),
+  Correlation = sapply(
+    datasets,
+    function(d) cor(d$x, d$y)
+  )
+)
+
+knitr::kable(
+  cor_results,
+  digits = 4,
+  caption = "Correlation Between X and Y"
+)
+
+Interpretation:
+A correlation close to +1 indicates a strong positive linear relationship.
+A correlation close to -1 indicates a strong negative linear relationship.
+A correlation close to 0 indicates little or no linear relationship.
+However, correlation alone does not tell us whether a linear regression model is appropriate.
+e. Linear Regression Equation
+Linear regression estimates the relationship between x and y using the equation:
+￼
+models <- lapply(
+  datasets,
+  function(d) lm(y ~ x, data = d)
+)
+
+regression_results <- data.frame(
+  Dataset = names(models),
+  Intercept = sapply(models, function(m) coef(m)[1]),
+  Slope = sapply(models, function(m) coef(m)[2])
+)
+
+regression_results$Equation <- sprintf(
+  "y = %.4f %+.4f x",
+  regression_results$Intercept,
+  regression_results$Slope
+)
+
+knitr::kable(
+  regression_results,
+  digits = 4,
+  caption = "Linear Regression Equations"
+)
+
+f. R-Squared
+R-squared measures the proportion of variation in y explained by the fitted linear regression model.
+
+
+r2_results <- data.frame(
+  Dataset = names(models),
+  R_Squared = sapply(
+    models,
+    function(m) summary(m)$r.squared
+  )
+)
+
+knitr::kable(
+  r2_results,
+  digits = 4,
+  caption = "R-Squared Values"
+)
+
+Interpretation:
+For example, an R-squared of 0.7500 would indicate that approximately 75% of the variation in y is explained by the linear regression model.
+A high R-squared does not automatically mean that a linear model is appropriate.
+g. Is Linear Regression Appropriate?
+To determine whether linear regression is appropriate, we need to examine the relationship between x and y visually.
+Scatterplots with Regression Lines
+
+
+par(mfrow = c(1, 3))
+
+for (name in names(datasets)) {
+
+  d <- datasets[[name]]
+
+  plot(
+    d$x,
+    d$y,
+    main = paste("Scatterplot:", name),
+    xlab = "X",
+    ylab = "Y",
+    pch = 19,
+    col = "steelblue"
+  )
+
+  abline(
+    lm(y ~ x, data = d),
+    col = "red",
+    lwd = 2
+  )
+}
+
+par(mfrow = c(1, 1))
+
+Residual Plots
+Residual plots help determine whether a straight-line model adequately represents the relationship.
+
+
+par(mfrow = c(1, 3))
+
+for (name in names(models)) {
+
+  model <- models[[name]]
+
+  plot(
+    fitted(model),
+    residuals(model),
+    main = paste("Residuals:", name),
+    xlab = "Fitted Values",
+    ylab = "Residuals",
+    pch = 19,
+    col = "steelblue"
+  )
+
+  abline(
+    h = 0,
+    col = "red",
+    lty = 2
+  )
+}
+
+par(mfrow = c(1, 1))
+
+Interpretation
+Dataset 1
+A simple linear regression model is not appropriate for Dataset 1. The scatterplot contains a structured pattern rather than points scattered around a straight line. A linear regression equation would not adequately describe the relationship between x and y.
+Dataset 2
+A simple linear regression model is also not appropriate for Dataset 2. The scatterplot reveals a structured pattern that cannot be adequately represented by a single straight line. The fitted regression line does not capture the overall shape of the data.
+Dataset 3
+A simple linear regression model is not appropriate for Dataset 3. The observations form distinct patterns rather than a single linear relationship. A regression line would hide important characteristics of the data.
+h. Why Are Visualizations Important?
+Visualizations are important because summary statistics alone do not always provide a complete understanding of a dataset.
+In this analysis, we calculated the mean, median, standard deviation, correlation, regression equations, and R-squared for three datasets. Although these statistics summarize important characteristics, they do not fully describe how the observations are distributed.
+The scatterplots reveal patterns that are not obvious from numerical summaries. They help us identify nonlinear relationships, clusters, and unusual observations.
+The residual plots provide additional information about how well the regression models fit the data. When residuals display recognizable patterns instead of being randomly scattered around zero, this suggests that a simple linear model may not adequately describe the relationship.
+Based on these three datasets, I learned that it is important to visualize data before relying on statistical models. Even when regression statistics appear reasonable, the actual distribution of observations may tell a different story.
+￼
+One important improvement
+Because your professor specifically requests four decimal places, I recommend changing the knitr::kable() calls to use:
